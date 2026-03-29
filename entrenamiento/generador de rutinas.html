@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Mesociclo - Exportar Plan</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="databaseejercicios.js"></script>
+    <style>
+        :root {
+            --color-primary: #4f46e5;
+            /* Indigo 600 */
+            --color-primary-hover: #4338ca;
+            /* Indigo 700 */
+            --color-primary-light: #eef2ff;
+            /* Indigo 50 */
+            --color-secondary: #6b7280;
+            /* Gray 500 */
+            --color-secondary-hover: #4b5563;
+            /* Gray 600 */
+            --color-danger: #ef4444;
+            /* Red 500 */
+            --color-danger-hover: #dc2626;
+            /* Red 600 */
+            --color-success: #10b981;
+            /* Emerald 500 */
+            --color-warning-bg: #fefce8;
+            /* Yellow 50 */
+            --color-warning-border: #facc15;
+            /* Yellow 400 */
+
+            --bg-body: #f8fafc;
+            /* Slate 50 */
+            --bg-container: #ffffff;
+            --bg-subtle: #f1f5f9;
+            /* Slate 100 */
+            --bg-subtle-alt: #f7f8f9;
+
+            --text-primary: #1e293b;
+            /* Slate 800 */
+            --text-secondary: #64748b;
+            /* Slate 500 */
+            --text-light: #ffffff;
+
+            --border-color: #e2e8f0;
+            /* Slate 200 */
+            --border-color-strong: #cbd5e1;
+            /* Slate 300 */
+            --focus-ring-color: rgba(79, 70, 229, 0.25);
+
+            --radius: 8px;
+            --radius-sm: 6px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: var(--bg-container);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            color: var(--text-primary);
+            margin-top: 0;
+            font-weight: 600;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h3 {
+            font-size: 1.25em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        h4 {
+            font-size: 1em;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .wizard-step {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        select,
+        input[type="number"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color-strong);
+            border-radius: var(--radius);
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: var(--bg-container);
+            color: var(--text-primary);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        select:focus,
+        input[type="number"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--focus-ring-color);
+        }
+
+        input[type="number"].series-input,
+        input[type="number"].incremento-input {
+            max-width: 120px;
+            text-align: center;
+        }
+
+        select.exercise-select {
+            max-width: 100%;
+        }
+
+        button.nav-button,
+        button.action-button {
+            background-color: var(--color-primary);
+            color: var(--text-light);
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            margin-top: 10px;
+            margin-right: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        button.nav-button:hover,
+        button.action-button:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        button.secondary {
+            background-color: var(--color-secondary);
+        }
+
+        button.secondary:hover {
+            background-color: var(--color-secondary-hover);
+        }
+
+        button.danger {
+            background-color: var(--color-danger);
+        }
+
+        button.danger:hover {
+            background-color: var(--color-danger-hover);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--bg-subtle);
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid var(--border-color-strong);
+        }
+
+        td {
+            border-left: 1px solid var(--border-color);
+        }
+
+        td:first-child {
+            border-left: none;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: var(--color-primary-light);
+        }
+
+        td.muscle-name {
+            min-width: 160px;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        #planResultado th,
+        #planResultado td {
+            text-align: center;
+        }
+
+        #planResultado td.muscle-name-plan {
+            text-align: left;
+        }
+
+        #graficoContainer {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: var(--bg-container);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            min-height: 350px;
+        }
+
+        #planGrafico {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 450px;
+        }
+
+        .config-column {
+            display: flex;
+            gap: 30px;
+        }
+
+        .config-column>div {
+            flex: 1;
+        }
+
+        .muscle-selection-container,
+        .dias-disponibles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .dias-disponibles-container {
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        }
+
+        .muscle-selection-container label,
+        .dias-disponibles-container label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            margin-bottom: 0;
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            border: 1px solid var(--border-color-strong);
+            background-color: var(--bg-container);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .muscle-selection-container label:hover,
+        .dias-disponibles-container label:hover {
+            background-color: var(--bg-subtle);
+            border-color: var(--color-primary);
+        }
+
+        .muscle-selection-container label:has(input:checked),
+        .dias-disponibles-container label:has(input:checked) {
+            background-color: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--text-light);
+            box-shadow: 0 0 0 3px var(--focus-ring-color);
+        }
+
+        .muscle-selection-container label:has(input:checked):hover,
+        .dias-disponibles-container label:has(input:checked):hover {
+            background-color: var(--color-primary-hover);
+            border-color: var(--color-primary-hover);
+        }
+
+        .muscle-selection-container input[type="checkbox"],
+        .dias-disponibles-container input[type="checkbox"] {
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            position: absolute;
+        }
+
+        td input[type="checkbox"].day-check {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .focus-selectors-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .focus-selectors-container>div {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .wizard-navigation {
+            margin-top: 30px;
+            text-align: right;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #tablaDistribucion th.day-header {
+            min-width: 40px;
+        }
+
+        #tablaDistribucion td.numeric-cell,
+        #tablaDistribucion td.series-dist-cell {
+            min-width: 60px;
+            font-weight: bold;
+        }
+
+        th.dia-disponible {
+            background-color: var(--color-primary-light) !important;
+            color: var(--color-primary) !important;
+        }
+
+        td.dia-entrenamiento-marcado {
+            background-color: var(--color-primary-light) !important;
+        }
+
+        td.exercise-selection-cell-detailed {
+            text-align: left;
+            padding: 15px;
+            vertical-align: top;
+            background: var(--bg-subtle-alt);
+        }
+
+        .day-exercise-block {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--bg-container);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .day-exercise-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .day-exercise-block h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .exercise-selector-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px 120px 80px 80px 100px 120px;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .exercise-selector-item span.series-count {
+            font-size: 0.9em;
+            min-width: 70px;
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 8px;
+            background-color: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+        }
+
+        .exercise-selector-item select,
+        .exercise-selector-item input {
+            flex-grow: 1;
+            margin-bottom: 0;
+            min-width: 100px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .other-activity-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color-strong);
+            align-items: center;
+        }
+
+        .other-activity-item select,
+        .other-activity-item input[type="text"] {
+            margin-bottom: 0;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        #tablaSeleccionEjercicios .muscle-name small {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        #tablaSeleccionEjercicios .muscle-name strong {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        #planDetalladoContainer {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--bg-subtle-alt);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+        }
+
+        #planDetalladoContainer h3.week-title {
+            font-size: 1.3em;
+            color: var(--text-primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color-strong);
+        }
+
+        #planDetalladoContainer h4.day-title {
+            font-size: 1.1em;
+            color: var(--text-primary);
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #planDetalladoContainer ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        #planDetalladoContainer li {
+            background-color: var(--bg-container);
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            font-size: 0.95em;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #planDetalladoContainer li:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        #planDetalladoContainer li strong {
+            color: var(--color-primary);
+        }
+
+        #planDetalladoContainer li.other-activity-li {
+            background-color: var(--color-warning-bg);
+            border-left: 4px solid var(--color-warning-border);
+        }
+
+        .default-selectors-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: var(--bg-subtle);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .default-selectors-container>div {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .default-selectors-container label {
+            font-size: 0.9em;
+            margin-bottom: 6px;
+        }
+
+        .default-selectors-container select {
+            margin-bottom: 0;
+            font-size: 0.95em;
+            padding: 10px;
+        }
+
+        .default-selectors-container button {
+            margin-bottom: 0;
+            white-space: nowrap;
+            align-self: center;
+        }
+
+        #resumenDiarioEntrenamiento {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            background-color: var(--bg-subtle-alt);
+        }
+
+        #resumenDiarioEntrenamiento h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.25em;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color-strong);
+            padding-bottom: 10px;
+        }
+
+        #contenedorResumenDiario {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .resumen-dia-columna {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: var(--radius);
+            background-color: var(--bg-container);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .resumen-dia-columna h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .resumen-dia-columna ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+            min-height: 50px;
+            color: var(--text-secondary);
+        }
+
+        .resumen-dia-columna ul li {
+            margin-bottom: 5px;
+            padding: 3px 0;
+        }
+
+        .resumen-dia-columna p {
+            font-size: 0.95em;
+            margin-bottom: 0;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .series-completadas-check {
+            color: var(--color-success);
+            font-weight: bold;
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        .series-automation-cell {
+            min-width: 160px;
+        }
+
+        .series-automation-cell button {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color-strong);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 5px 8px;
+            font-size: 0.8em;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 0 2px;
+        }
+
+        .series-automation-cell button:hover {
+            background-color: var(--color-primary);
+            color: var(--text-light);
+            border-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .exercise-selector-item input.peso-input,
+        .exercise-selector-item input.tempo-input,
+        .exercise-selector-item select.descanso-select {
+            width: 100%;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 0;
+            border: 1px solid var(--border-color-strong);
+            border-radius: var(--radius);
+            box-sizing: border-box;
+        }
+
+        .progression-active-info {
+            font-size: 0.85em;
+            font-weight: 500;
+            color: var(--color-primary);
+            padding: 8px 12px;
+            background-color: var(--color-primary-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* SVG Body Selector Styles */
+        #human-body-selector {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #human-body-selector svg {
+            width: 100%;
+            height: auto;
+            max-height: 600px;
+            display: block;
+        }
+
+        #human-body-selector svg g {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #human-body-selector svg g:hover path {
+            filter: brightness(0.9);
+        }
+
+        .muscle-selection-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <h1>Planificador de Mesociclo</h1>
+
+        <div id="step-0" class="wizard-step">
+            <h2>Paso 1: Selección de Grupos Musculares y Enfoque</h2>
+            <p style="text-align:center; color: var(--text-secondary); margin-bottom: 20px;">
+                Haz clic en los músculos del cuerpo para seleccionarlos o deseleccionarlos.
+            </p>
+
+            <!-- Contenedor del Muñeco Interactivo -->
+            <div id="human-body-selector"></div>
+
+            <!-- Contenedor de checkboxes original (ahora oculto pero funcional) -->
+            <div id="muscleCheckboxesContainer" class="muscle-selection-container muscle-selection-hidden"></div>
+
+            <h3>Músculos a Enfocar (hasta 3):</h3>
+            <div class="focus-selectors-container">
+                <div><label for="musculoEnfoque1">Enfoque 1:</label><select id="musculoEnfoque1"
+                        onchange="actualizarOpcionesEnfoqueYAplicarPreset(this)">
+                        <option value="">Ninguno</option>
+                    </select></div>
+                <div><label for="musculoEnfoque2">Enfoque 2:</label><select id="musculoEnfoque2"
+                        onchange="actualizarOpcionesEnfoqueYAplicarPreset(this)">
+                        <option value="">Ninguno</option>
+                    </select></div>
+                <div><label for="musculoEnfoque3">Enfoque 3:</label><select id="musculoEnfoque3"
+                        onchange="actualizarOpcionesEnfoqueYAplicarPreset(this)">
+                        <option value="">Ninguno</option>
+                    </select></div>
+            </div>
+            <div class="wizard-navigation"><button class="nav-button" onclick="cambiarPaso(1)">Siguiente</button></div>
+        </div>
+
+        <div id="step-1" class="wizard-step hidden">
+            <h2>Paso 2: Configuración General del Mesociclo</h2>
+            <div class="config-column">
+                <div><label for="semanasMesociclo">Semanas del mesociclo (1-12):</label><select id="semanasMesociclo"
+                        onchange="inicializarEstructuraDistribucionSemanal()"></select></div>
+                <div><label for="presetVolumen">Preset de Volumen para Semana 1:</label><select id="presetVolumen"
+                        onchange="manejarCambioPreset()"></select></div>
+            </div>
+            <div style="margin-top: 20px;">
+                <label for="presetFavoritos">Cargar Rutina Favorita:</label>
+                <select id="presetFavoritos" onchange="aplicarFavorito(this.value)">
+                    <option value="">-- Seleccionar una rutina --</option>
+                </select>
+            </div>
+            <div class="wizard-navigation">
+                <button class="nav-button secondary" onclick="cambiarPaso(0)">Anterior</button>
+                <button class="nav-button" onclick="cambiarPaso(2)">Siguiente</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="wizard-step hidden">
+            <h2>Paso 3: Días de Entrenamiento Disponibles Globalmente</h2>
+            <p style="font-size: 0.9em; color: #666;">Selecciona los días de la semana en los que generalmente planeas
+                entrenar. Esto se usará como guía visual en la distribución semanal.</p>
+            <div id="diasDisponiblesContainer" class="dias-disponibles-container"></div>
+            <div class="wizard-navigation">
+                <button class="nav-button secondary" onclick="cambiarPaso(1)">Anterior</button>
+                <button class="nav-button" onclick="cambiarPaso(3)">Siguiente</button>
+            </div>
+        </div>
+
+        <div id="step-3" class="wizard-step hidden">
+            <h2>Paso 4: Planificación de Volumen Semanal</h2>
+            <table id="tablaConfiguracionMusculos">
+                <thead></thead>
+                <tbody></tbody>
+            </table>
+            <div class="wizard-navigation">
+                <button class="nav-button secondary" onclick="cambiarPaso(2)">Anterior</button>
+                <button class="nav-button" onclick="cambiarPaso(4); generarTablaDistribucion(0);">Siguiente (Distribuir
+                    Semana 1)</button>
+            </div>
+        </div>
+
+        <div id="step-4" class="wizard-step hidden">
+            <h2 id="tituloDistribucionSemanal">Paso 5.1: Distribución Semana ${semanaIndex + 1}</h2>
+            <p style="font-size: 0.9em; color: #666;">Marca los días en que entrenarás cada grupo muscular. Los días
+                resaltados son tus días disponibles globales. "Vol. Efec." muestra las series reales planificadas.</p>
+            <table id="tablaDistribucion">
+                <thead>
+                    <tr>
+                        <th title="Series objetivo completadas">✓</th>
+                        <th>Músculo</th>
+                        <th>Vol. Obj.</th>
+                        <th>Vol. Efec.</th>
+                        <th>Series x Sesión</th>
+                        <th class="day-header">L</th>
+                        <th class="day-header">Ma</th>
+                        <th class="day-header">Mi</th>
+                        <th class="day-header">J</th>
+                        <th class="day-header">V</th>
+                        <th class="day-header">S</th>
+                        <th class="day-header">D</th>
+                        <th>Frecuencia</th>
+                        <th>Ejercicios</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="resumenDiarioEntrenamiento">
+                <h3>Resumen Diario de Series y Estimación de Tiempo (Semana <span
+                        id="resumenSemanaActualNumero">1</span>)</h3>
+                <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <label for="tiempoPorSerie" style="font-weight: 500; color: #555; margin-bottom:0;">Tiempo estimado
+                        por serie (minutos):</label>
+                    <input type="number" id="tiempoPorSerie" value="3" min="0.1" step="0.1"
+                        style="width: 70px; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; margin-bottom:0;">
+                </div>
+                <div id="contenedorResumenDiario">
+                </div>
+            </div>
+
+            <div class="wizard-navigation">
+                <button id="btnDistribucionAnterior" class="nav-button secondary"
+                    onclick="navegarDistribucion(-1)">Semana Anterior</button>
+                <button id="btnDistribucionSiguiente" class="nav-button" onclick="navegarDistribucion(1)">Semana
+                    Siguiente</button>
+                <button id="btnDistribucionSeleccionarEjercicios" class="nav-button hidden"
+                    onclick="cambiarPaso(5); currentExerciseSelectionWeekIndex = 0; generarTablaSeleccionEjercicios(0); actualizarBotonesNavegacionSeleccionEjercicios();">
+                    Siguiente (Seleccionar Ejercicios)
+                </button>
+            </div>
+        </div>
+
+        <div id="step-5" class="wizard-step hidden">
+            <h2 id="tituloSeleccionEjercicios">Paso 6.1: Selección de Ejercicios - Semana 1</h2>
+            <p style="font-size: 0.9em; color: #666;">Selecciona los ejercicios, rango de repeticiones, intensidad y
+                peso. Usa los controles de abajo para aplicar valores por defecto a toda la semana actual.</p>
+
+            <div class="default-selectors-container">
+                <div>
+                    <label for="defaultRIR">RIR/Intensidad por Defecto (Semana Actual):</label>
+                    <select id="defaultRIR"></select>
+                </div>
+                <div>
+                    <label for="defaultRepeticiones">Rango Reps. por Defecto (Semana Actual):</label>
+                    <select id="defaultRepeticiones"></select>
+                </div>
+                <div>
+                    <label for="defaultDescanso">Descanso (seg) por Defecto:</label>
+                    <select id="defaultDescanso"></select>
+                </div>
+                <div>
+                    <button class="nav-button secondary" onclick="aplicarValoresDefectoASemana()">Aplicar Defectos a
+                        Semana</button>
+                </div>
+            </div>
+
+            <table id="tablaSeleccionEjercicios">
+                <thead>
+                    <tr>
+                        <th>Músculo</th>
+                        <th>Selecciona tus Ejercicios por Día</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="wizard-navigation">
+                <button id="btnSeleccionEjerciciosAnterior" class="nav-button secondary"
+                    onclick="navegarSeleccionEjercicios(-1)">Anterior</button>
+                <button id="btnSeleccionEjerciciosSiguiente" class="nav-button"
+                    onclick="navegarSeleccionEjercicios(1)">Siguiente</button>
+                <button id="btnSeleccionEjerciciosFinalizar" class="nav-button hidden"
+                    onclick="prepararYMostrarPlanDetallado();">Generar Plan y Gráfico</button>
+            </div>
+        </div>
+
+        <div id="step-6" class="wizard-step hidden">
+            <h2>Paso 7: Plan Detallado y Visualización</h2>
+            <p style="font-size: 0.9em; color: #666;">Este es tu plan de entrenamiento detallado y el resumen de volumen
+                semanal.</p>
+            <div id="planDetalladoContainer"></div>
+            <div id="resultadosPlanContainer" style="margin-top:20px;">
+                <table id="planResultado">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id="graficoContainer" style="margin-top: 20px;"><canvas id="planGrafico"></canvas></div>
+            <div class="wizard-navigation">
+                <button class="nav-button secondary"
+                    onclick="cambiarPaso(5); generarTablaSeleccionEjercicios(currentExerciseSelectionWeekIndex); actualizarBotonesNavegacionSeleccionEjercicios(); inicializarSelectoresDefecto();">
+                    Anterior (Selección Ejercicios)
+                </button>
+                <button class="nav-button" onclick="exportarPlanTXT()">Exportar Plan a TXT</button>
+                <button class="nav-button" onclick="exportarPlanJSON()">Exportar Plan a JSON</button>
+                <button class="nav-button" onclick="cambiarPaso(0); limpiarResultados();">Empezar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CÓDIGO SVG DEL CUERPO HUMANO
+        const BODY_SVG_CODE = `
+        <svg viewBox="0 0 1829 1609" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g id="cuerpo 1" clip-path="url(#clip0_2_11)">
+        <g id="Group">
+        <g id="CABEZA">
+        <path id="CABEZA 2" fill-rule="evenodd" clip-rule="evenodd" d="M1163.28 100.5C1159.18 33.7797 1160.48 0 1237.55 0C1314.62 0 1315.62 53.0846 1311.83 100.5C1308.04 147.915 1258.1 201 1237.55 201C1217.01 201 1167.37 167.22 1163.28 100.5Z" fill="#e2e8f0" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CABEZA 1" fill-rule="evenodd" clip-rule="evenodd" d="M407.972 112C396 61 405.472 14.5 474.472 14.5C543.472 14.5 548.463 69 540.972 112C533.482 155 514.472 209 474.472 209.5C434.472 210 419.945 163 407.972 112Z" fill="#e2e8f0" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="DELTOIDES_LATERAL">
+        <path id="DELTOIDES_LATERAL 2" fill-rule="evenodd" clip-rule="evenodd" d="M289 335L257.82 340.354L226.64 370.696L225 429.595L231.56 476L253.34 406.59L264.5 374.662L289 335Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="DELTOIDES_LATERAL 1" fill-rule="evenodd" clip-rule="evenodd" d="M629.5 311.5L654.34 350.157L676.44 390.995L691.17 435.5L702.5 388.666L693.25 348.968L664.73 322.205L629.5 311.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="PECTORAL">
+        <path id="PECTORAL der" fill-rule="evenodd" clip-rule="evenodd" d="M371.84 374.92L311 418.128L325.41 488.989L399.06 508L461 482.075L457.8 373L371.84 374.92Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="PECTORAL izq" fill-rule="evenodd" clip-rule="evenodd" d="M479 369C479.35 406.574 479.71 444.148 480.06 481.722L532.91 506L624.49 474.785L629 417.557L558.53 369H479Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="ABDOMEN">
+        <path id="ABDOMEN 4" fill-rule="evenodd" clip-rule="evenodd" d="M336.28 506L323 551.024L342.92 623.384V666.8L391.04 707L387.72 551.024L401 520.472L336.28 506Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ABDOMEN 3" fill-rule="evenodd" clip-rule="evenodd" d="M462.32 502L420.43 519.755L402 560.108L403.68 669.867L402 766.714L432.16 857.104L460.65 891L464 708.606V579.477L462.32 502Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ABDOMEN 2" fill-rule="evenodd" clip-rule="evenodd" d="M481.67 504L480 581.244V713.202L483.33 887L515 856.424L525 814.584L540 769.525L538.33 660.097L536.67 555.496L521.67 520.092L481.67 504Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ABDOMEN 1" fill-rule="evenodd" clip-rule="evenodd" d="M540 522.048L551.38 557.355L549.75 661.669L553 705L596.88 666.484L601.75 599.08L618 550.935L606.62 506L540 522.048Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="BICEPS">
+        <path id="BICEPS 4" fill-rule="evenodd" clip-rule="evenodd" d="M283.1 454L221.1 505.505L195 594.467L206.42 621L242.32 580.421L288 489.897L283.1 454Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="BICEPS 3" fill-rule="evenodd" clip-rule="evenodd" d="M658.25 419.5L648.5 446.214L704.69 545.214L744.7 584.5L749.5 565.643L720.69 468.214C699.88 451.976 682.28 448.31 658.25 419.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="BICEPS 2" fill-rule="evenodd" clip-rule="evenodd" d="M292.41 499L229 621.047L246.44 632L294 538.118L292.41 499Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="BICEPS 1" fill-rule="evenodd" clip-rule="evenodd" d="M649.6 466L648 501.974L697.74 588H717L715.4 569.231L697.74 544.205L649.6 466Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="CUADRICEPS">
+        <path id="CUADRICEPS 6" fill-rule="evenodd" clip-rule="evenodd" d="M333.11 788L315.22 839.429L305 924.29L312.67 991.14L328 1091.43L353.56 1130L374 1047.71V898.57L353.56 826.572L333.11 788Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CUADRICEPS 5" fill-rule="evenodd" clip-rule="evenodd" d="M602.24 795L582.4 838.752L574.96 879.93L570 921.11V1060.09L587.36 1127L612.16 1090.97L632 921.11L627.04 841.326L602.24 795Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CUADRICEPS 4" fill-rule="evenodd" clip-rule="evenodd" d="M290.05 939L285 1047V1124.14L290.05 1191L338 1137L312.76 1093.29L290.05 939Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CUADRICEPS 3" fill-rule="evenodd" clip-rule="evenodd" d="M386.56 942V1060.02L361 1147.25V1170.34L373.78 1196H396.78L422.33 1103.64L430 1062.59L407 977.92L386.56 942Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CUADRICEPS 2" fill-rule="evenodd" clip-rule="evenodd" d="M554.62 944L514 1057.27L544.46 1193.7L572.38 1204L580 1142.22L557.15 1070.14L554.62 944Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="CUADRICEPS 1" fill-rule="evenodd" clip-rule="evenodd" d="M639.73 932L629.55 1093.74L599 1129.68L644.82 1199L655 1147.65V1021.86L639.73 932Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="TRAPECIO">
+        <path id="TRAPECIO 4" fill-rule="evenodd" clip-rule="evenodd" d="M423.79 218L397.74 272.52L354.32 317.64L305.68 330.8L297 406L369.95 359L458.53 355.24L462 304.48L423.79 218Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRAPECIO 3" fill-rule="evenodd" clip-rule="evenodd" d="M516.55 214L471.72 298.703L470 353.289L566.54 357.054L629 397C629.18 377.829 621.33 346.945 621.52 327.774L567.89 304.14L537.23 272.351L516.55 214Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRAPECIO 2" fill-rule="evenodd" clip-rule="evenodd" d="M1195.74 210L1189.1 254.132L1155.9 303.534L1089.5 336.469L1124.09 365.511L1146.84 474.795L1224.5 573L1219.28 349.643L1222.3 214.611L1195.74 210Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRAPECIO 1" fill-rule="evenodd" clip-rule="evenodd" d="M1239 215.456L1241.99 358.523L1239 579.478L1316.47 479.224L1338.26 371.055L1377 336.757L1345.53 323.566L1306.79 302.459L1268.69 265.284L1264.06 213.478L1239 215.456Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="DELTOIDES_POSTERIOR">
+        <path id="DELTOIDES_POSTERIOR 2" fill-rule="evenodd" clip-rule="evenodd" d="M1083.19 331.574L1037.47 352.589L1001.36 395.117L1010.44 465.195L1055.73 432.057L1074.94 411.966L1083.19 331.574Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="DELTOIDES_POSTERIOR 1" fill-rule="evenodd" clip-rule="evenodd" d="M1376 332.5L1387.22 398.282L1402.92 427.518L1452.27 466.5V398.282L1427.59 354.427L1376 332.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="TRICEPS">
+        <path id="TRICEPS 4" fill-rule="evenodd" clip-rule="evenodd" d="M997.306 429.512L949.505 489.676L954.152 538.518L958.799 587.36L982.76 623.053L983.238 565.507L994.713 520.593L1006.64 468.561L997.306 429.512Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRICEPS 3" fill-rule="evenodd" clip-rule="evenodd" d="M1055.89 435.5L1006.49 493.989L1007.42 570.893L1007.99 618.5L1035.97 571.251L1056.61 494.617L1055.89 435.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRICEPS 2" fill-rule="evenodd" clip-rule="evenodd" d="M1406.57 447.5L1396 483.954L1438.29 531.799L1467.36 636.603L1485.86 668.5L1507 606.985L1472.64 481.675L1406.57 447.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="TRICEPS 1" fill-rule="evenodd" clip-rule="evenodd" d="M1394.63 506.5L1392 570.44L1426.19 620.679L1463 659.5L1434.07 547.605L1394.63 506.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="ESPALDA">
+        <path id="ESPALDA 4" fill-rule="evenodd" clip-rule="evenodd" d="M1220.52 617L1122 648.733V687.267L1225 821L1211.57 687.267L1220.52 617Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ESPALDA 3" fill-rule="evenodd" clip-rule="evenodd" d="M1252.35 612L1256.8 698.326L1239 821L1343.55 686.967L1348 643.804L1252.35 612Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ESPALDA 2" fill-rule="evenodd" clip-rule="evenodd" d="M1090.19 368L1074.5 444.932L1076.74 490.187L1114.85 635L1213.5 603.322V571.644L1132.79 476.61L1110.37 383.839L1090.19 368Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ESPALDA 1" fill-rule="evenodd" clip-rule="evenodd" d="M1370.34 370L1350.17 388.138L1329.99 483.362L1251.52 569.517V601.259L1347.92 633L1386.04 510.569L1390.52 444.819L1381.55 408.543L1370.34 370Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="ANTEBRAZO">
+        <path id="ANTEBRAZO 8" fill-rule="evenodd" clip-rule="evenodd" d="M179.25 607L142.04 644.475L110.15 750.384L57 840L97.75 818.818L220 637.958L191.65 642.846L179.25 607Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 7" fill-rule="evenodd" clip-rule="evenodd" d="M235.72 636L109 822.544L112.52 851L170.6 767.213L214.6 718.206L241 664.456L235.72 636Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 6" fill-rule="evenodd" clip-rule="evenodd" d="M713.12 588L701 619.704L721.78 665.674L766.8 713.23L825.68 802L843 787.734L713.12 588Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 5" fill-rule="evenodd" clip-rule="evenodd" d="M754.31 561L742.21 594.262L718 584.759L842.5 781.161L884 797L826.94 709.886L797.54 611.685L754.31 561Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 4" fill-rule="evenodd" clip-rule="evenodd" d="M943.925 574.396L934.995 637.875L951.801 716.48L916.437 822.426L934.995 811.5L948.68 804.291L974.787 664.026L978.191 623.001L943.925 574.396Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 3" fill-rule="evenodd" clip-rule="evenodd" d="M996.394 579L988.452 630.451L948.116 803.908L966.679 828.022L970.584 779.746L991.349 702.198L1012.11 624.651L996.394 579Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 2" fill-rule="evenodd" clip-rule="evenodd" d="M1508.98 627L1492 677.961L1516.25 720.059L1576.89 824.196L1606 853V821.98L1555.06 753.294L1540.51 675.745L1508.98 627Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ANTEBRAZO 1" fill-rule="evenodd" clip-rule="evenodd" d="M1440 649L1444.82 684.537L1553.35 860L1563 826.684L1476.18 677.874L1440 649Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="GLUTEO">
+        <path id="GLUTEO 2" fill-rule="evenodd" clip-rule="evenodd" d="M1198.06 812L1096 881.07V947.84L1107.09 1010L1220.25 973.16L1238 927.116L1198.06 812Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GLUTEO 1" fill-rule="evenodd" clip-rule="evenodd" d="M1280.03 812L1249 927.517L1260.08 971.41L1373.13 1013L1382 962.17L1379.78 876.69L1280.03 812Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="ADUCTORES">
+        <path id="ADUCTORES 4" fill-rule="evenodd" clip-rule="evenodd" d="M392.25 767L354 787.604L382.05 851.991L394.8 893.198V929.25L405 947.28L412.65 960.16L435.6 1040L456 913.8L422.85 880.321L407.55 828.812L392.25 767Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ADUCTORES 3" fill-rule="evenodd" clip-rule="evenodd" d="M548.79 775L526.18 872.66L491 913.78L506.08 1032L551.31 913.78L553.82 885.51L566.38 831.54L589 790.42L548.79 775Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ADUCTORES 2" fill-rule="evenodd" clip-rule="evenodd" d="M1168 1013.72L1202.16 1157L1224.12 1090.13L1229 1044.76V997H1194.84L1168 1013.72Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ADUCTORES 1" fill-rule="evenodd" clip-rule="evenodd" d="M1251 992L1285.16 999.18L1312 1018.34L1280.28 1162L1251 1097.35V1042.28V992Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="ISQUIOSURALES">
+        <path id="ISQUIOSURALES 4" fill-rule="evenodd" clip-rule="evenodd" d="M1080.07 987L1098.2 1047.97L1139 1019.83L1127.67 1087.83L1125.4 1195.69L1089.13 1259L1084.6 1169.9L1073.27 1127.69L1071 1052.66L1080.07 987Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ISQUIOSURALES 3" fill-rule="evenodd" clip-rule="evenodd" d="M1323.76 1020L1285 1169.83L1307.8 1322L1342 1226.02L1335.16 1090.23L1323.76 1020Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ISQUIOSURALES 2" fill-rule="evenodd" clip-rule="evenodd" d="M1159.25 1015L1141.25 1087.72L1139 1214.4L1166 1327L1193 1162.79L1159.25 1015Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="ISQUIOSURALES 1" fill-rule="evenodd" clip-rule="evenodd" d="M1335 1015.71L1355.25 1095.25L1357.5 1195.84L1391.25 1259V1179.46L1404.75 1132.68L1407 1057.82L1395.75 997L1384.5 1036.77L1335 1015.71Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="RODILLA">
+        <path id="RODILLA 4" fill-rule="evenodd" clip-rule="evenodd" d="M342.17 1152L314.86 1179.18L295 1203.88V1240.94L312.38 1278L357.07 1275.53L367 1236L359.55 1203.88L349.62 1169.29L342.17 1152Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="RODILLA 3" fill-rule="evenodd" clip-rule="evenodd" d="M590.4 1152L567 1228.59L582.6 1275.53L619 1278L645 1240.94L634.6 1211.29L590.4 1152Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="RODILLA 2" fill-rule="evenodd" clip-rule="evenodd" d="M1356.86 1231L1337.81 1290.73L1334 1309.93L1360.67 1327L1374 1267.27L1356.86 1231Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="RODILLA 1" fill-rule="evenodd" clip-rule="evenodd" d="M1128.43 1231L1101 1270.69L1119.29 1317L1149 1299.36L1128.43 1231Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="GEMELOS">
+        <path id="GEMELOS 8" fill-rule="evenodd" clip-rule="evenodd" d="M280.04 1254L255.67 1309.35L236.71 1357.15L247.54 1510.62L234 1571L271.92 1560.94L288.17 1440.17L296.29 1337.02L299 1296.77L280.04 1254Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 7" fill-rule="evenodd" clip-rule="evenodd" d="M312.24 1286.51V1334.27L306.79 1371.96L301.34 1414.69L295.9 1454.9L293.17 1507.68L285 1568L323.14 1505.17L331.31 1464.96L353.1 1422.23L355.83 1389.56L364 1346.83V1316.67L358.55 1284L312.24 1286.51Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 6" fill-rule="evenodd" clip-rule="evenodd" d="M650.32 1249L634 1306.77L658.48 1570.49L702 1573L688.4 1507.7L702 1359.51L674.8 1309.28L650.32 1249Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 5" fill-rule="evenodd" clip-rule="evenodd" d="M579.23 1287L574 1317.16V1339.78L589.69 1427.74L642 1571L626.31 1292.03L579.23 1287Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 4" fill-rule="evenodd" clip-rule="evenodd" d="M1079.62 1279.5L1077.21 1322.34L1050.66 1412.52L1041 1507.21L1060.31 1527.5L1082.03 1511.72L1084.45 1421.54L1103.76 1353.9L1111 1335.86L1079.62 1279.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 3" fill-rule="evenodd" clip-rule="evenodd" d="M1147.31 1317.5L1122.83 1335.57L1113.03 1367.2L1100.79 1428.19L1091 1509.51L1122.83 1570.5L1159.55 1495.96L1162 1337.83L1147.31 1317.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 2" fill-rule="evenodd" clip-rule="evenodd" d="M1315 1330L1356.37 1350.36L1373.4 1420.49L1388 1501.92L1351.5 1563L1315 1492.87V1330Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="GEMELOS 1" fill-rule="evenodd" clip-rule="evenodd" d="M1390.08 1285L1373 1334.84L1387.64 1416.4L1402.28 1507.02L1416.92 1541L1434 1513.81L1429.12 1409.6L1399.84 1334.84L1390.08 1285Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        <g id="DELTOIDES_ANTERIOR">
+        <path id="DELTOIDES_ANTERIOR 2" fill-rule="evenodd" clip-rule="evenodd" d="M286 354L264.53 395.349L235 481L275.26 445.558L283.32 404.209L286 354Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        <path id="DELTOIDES_ANTERIOR 1" fill-rule="evenodd" clip-rule="evenodd" d="M629.5 323.5L684.5 423.5L653.21 423.108L638.01 398.8L629.5 323.5Z" fill="white" stroke="black" stroke-width="4.58333" stroke-miterlimit="8"/>
+        </g>
+        </g>
+        </g>
+        <defs>
+        <clipPath id="clip0_2_11">
+        <rect width="1829" height="1609" fill="white"/>
+        </clipPath>
+        </defs>
+        </svg>
+        `;
+
+        const FOCUS_BOOST = 2;
+        const diasSemana = ['L', 'Ma', 'Mi', 'J', 'V', 'S', 'D'];
+        const todosLosMusculos = [];
+        [
+            { id: "PECTORAL", nombre: "PECTORAL", seriesOriginal: 12, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "DELTOIDES_LATERAL", nombre: "DELTOIDES LATERAL", seriesOriginal: 12, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "DELTOIDES_POSTERIOR", nombre: "DELTOIDES POSTERIOR", seriesOriginal: 4, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "BICEPS", nombre: "BÍCEPS", seriesOriginal: 12, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "ABDOMEN", nombre: "ABDOMEN", seriesOriginal: 8, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "TRICEPS", nombre: "TRÍCEPS", seriesOriginal: 12, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "ESPALDA", nombre: "ESPALDA", seriesOriginal: 6, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "TRAPECIO", nombre: "TRAPECIO", seriesOriginal: 4, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "DELTOIDES_ANTERIOR", nombre: "DELTOIDES ANTERIOR", seriesOriginal: 0, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "CUADRICEPS", nombre: "CUÁDRICEPS", seriesOriginal: 6, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "ISQUIOSURALES", nombre: "ISQUIOSURALES", seriesOriginal: 8, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "GEMELOS", nombre: "GEMELOS", seriesOriginal: 6, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "ANTEBRAZO", nombre: "ANTEBRAZO", seriesOriginal: 0, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "GLUTEO", nombre: "GLÚTEO", seriesOriginal: 2, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] },
+            { id: "ADUCTORES", nombre: "ADUCTORES", seriesOriginal: 4, seleccionadoPorDefecto: true, distribucionSemanal: [], ejerciciosSeleccionados: [] }
+        ].forEach(m => todosLosMusculos.push(m));
+
+        const datosValoresPresetUnico = { "SENSIBILIZACION": 3, "BAJO_VOLUMEN": 5, "FUERZA_HIPERTROFIA": 8, "MODERADO_BAJO": 9, "MODERADO": 12, "MODERADO_ALTO": 17, "ALTO_VOLUMEN": 24, "MUY_ALTO_VOLUMEN": 33 };
+        let diasEntrenamientoDisponibles = { L: false, Ma: false, Mi: false, J: false, V: false, S: false, D: false };
+        let miGrafico;
+        let currentStep = 0;
+        let currentDistributionWeekIndex = 0;
+        let currentExerciseSelectionWeekIndex = 0;
+        const focusSelectIds = ['musculoEnfoque1', 'musculoEnfoque2', 'musculoEnfoque3'];
+
+        const opcionesRIRBase = ["", "RIR 0", "RIR 1", "RIR 2", "RIR 3", "RIR 4", "RIR 5", "AMRAP", "Rep Parciales", "Fallo", "Drop Set", "Rest Pause", "Myo-Reps", "Superserie", "(-) Mitad", "sin fatigarse", "al 40%", "al 50%", "al 60%", "al 70%", "al 75%", "al 80%", "al 85%", "al 90%", "al 95%", "al 100%"];
+        const opcionesRepeticionesGeneralesBase = ["", "1", "2", "3", "4", "5", "6", "8", "10", "2 a 4", "4 a 6", "4 a 8", "5 a 10", "6 a 8", "6 a 12", "8 a 10", "8 a 15", "10 a 12", "12 a 14", "14 a 16", "16 a 20", "AMRAP", "10 - 5 - 4", "8 - 4 - 3", "12 - 6 - 5", "15 - 8 - 6", "1/cu", "5 segundos", "10 segundos", "15 segundos", "20 segundos", "25 segundos", "30 segundos", "40 segundos", "45 segundos", "1 minutos", "1:30 minutos", "2 minutos"];
+        const opcionesRepeticionesTecnicasEspeciales = {
+            "AMRAP": ["AMRAP"],
+            "Drop Set": ["8 a 15"],
+            "Myo-Reps": ["10 - 5 - 4", "8 - 4 - 3", "12 - 6 - 5", "15 - 8 - 6"],
+        };
+
+        const todosEjerciciosOtros = [];
+        if (typeof ejerciciosCalentamiento !== 'undefined') ejerciciosCalentamiento.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'WARMUP' }));
+        if (typeof ejerciciosCardiovascular !== 'undefined') ejerciciosCardiovascular.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'CARDIOVASCULAR' }));
+        if (typeof ejerciciosVelocidad !== 'undefined') ejerciciosVelocidad.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'VELOCIDAD' }));
+        if (typeof ejerciciosPotencia !== 'undefined') ejerciciosPotencia.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'POTENCIA' }));
+        if (typeof materialVideos !== 'undefined') materialVideos.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'VIDEOS_EDUCATIVOS' }));
+        if (typeof ejerciciosTecnica !== 'undefined') ejerciciosTecnica.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'TECNICA' }));
+        if (typeof ejerciciosTest !== 'undefined') ejerciciosTest.forEach(e => todosEjerciciosOtros.push({ ...e, categoriaOriginal: e.categoria || 'TEST' }));
+
+        function cambiarPaso(pasoSiguiente) {
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${pasoSiguiente}`).classList.remove('hidden');
+            currentStep = pasoSiguiente;
+            window.scrollTo(0, 0);
+            if (pasoSiguiente === 4) {
+                crearColumnasResumenDiarioSiNoExisten();
+            }
+            if (pasoSiguiente === 5) {
+                inicializarSelectoresDefecto();
+            }
+        }
+        function inicializarSelectorSemanas() { const select = document.getElementById('semanasMesociclo'); select.innerHTML = ''; for (let i = 1; i <= 12; i++) select.add(new Option(i, i)); select.value = "4"; inicializarEstructuraDistribucionSemanal(); }
+
+        // --- NUEVA FUNCIONALIDAD SVG ---
+        function renderBodySelectionMap() {
+            const container = document.getElementById('human-body-selector');
+            if (container) {
+                container.innerHTML = BODY_SVG_CODE;
+                // Inicializar interactividad después de renderizar
+                setTimeout(setupMuscleSelectionInteractivity, 100);
+            }
+        }
+
+        function setupMuscleSelectionInteractivity() {
+            const svgContainer = document.querySelector('#human-body-selector svg');
+            if (!svgContainer) return;
+
+            // Mapeo inicial de colores según estado por defecto
+            actualizarVisualizacionCuerpo();
+
+            todosLosMusculos.forEach(musculo => {
+                const group = svgContainer.getElementById(musculo.id);
+                if (group) {
+                    // Estilo de cursor
+                    group.style.cursor = 'pointer';
+
+                    // Evento click
+                    group.onclick = (e) => {
+                        e.stopPropagation(); // Evitar propagación
+                        const checkbox = document.getElementById(`chk_${musculo.id}`);
+                        if (checkbox) {
+                            // Alternar checkbox
+                            checkbox.checked = !checkbox.checked;
+                            // Disparar evento de cambio para que la lógica existente funcione
+                            const event = new Event('change');
+                            checkbox.dispatchEvent(event);
+
+                            // Actualizar visualización
+                            actualizarVisualizacionCuerpo();
+                        }
+                    };
+                } else {
+                    console.warn(`Grupo SVG no encontrado para el músculo: ${musculo.id}`);
+                }
+            });
+        }
+
+        function actualizarVisualizacionCuerpo() {
+            const svgContainer = document.querySelector('#human-body-selector svg');
+            if (!svgContainer) return;
+
+            todosLosMusculos.forEach(musculo => {
+                const group = svgContainer.getElementById(musculo.id);
+                const checkbox = document.getElementById(`chk_${musculo.id}`);
+
+                if (group && checkbox) {
+                    const isSelected = checkbox.checked;
+                    const paths = group.querySelectorAll('path');
+
+                    paths.forEach(p => {
+                        if (isSelected) {
+                            p.style.fill = 'var(--color-primary)'; // Indigo seleccionado
+                            p.style.opacity = '1';
+                        } else {
+                            p.style.fill = '#e2e8f0'; // Gris deseleccionado
+                            p.style.opacity = '1';
+                        }
+                        p.style.stroke = '#64748b';
+                        p.style.transition = 'fill 0.2s ease';
+                    });
+                }
+            });
+        }
+        // -------------------------------
+
+        function generarCheckboxesMusculos() {
+            // Genera los checkboxes ocultos para mantener la lógica existente
+            const container = document.getElementById('muscleCheckboxesContainer');
+            container.innerHTML = '';
+            todosLosMusculos.forEach(musculo => {
+                const label = document.createElement('label');
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.id = `chk_${musculo.id}`;
+                checkbox.value = musculo.id;
+                checkbox.checked = musculo.seleccionadoPorDefecto;
+                checkbox.onchange = actualizarUIConfiguracion; // Mantiene la llamada a la lógica
+                label.appendChild(checkbox);
+                label.appendChild(document.createTextNode(musculo.nombre));
+                container.appendChild(label);
+            });
+        }
+
+        function actualizarOpcionesEnfoque(selectorCambiadoId = null) { const musculosSeleccionados = todosLosMusculos.filter(m => document.getElementById(`chk_${m.id}`).checked); const valoresEnfoqueActuales = focusSelectIds.map(id => document.getElementById(id).value); focusSelectIds.forEach((selectId, index) => { const selectEl = document.getElementById(selectId); if (selectorCambiadoId && selectId !== selectorCambiadoId && index < focusSelectIds.indexOf(selectorCambiadoId)) { return; } const valorActualEsteSelect = selectEl.value; selectEl.innerHTML = '<option value="">Ninguno</option>'; musculosSeleccionados.forEach(musculo => { const yaSeleccionadoEnOtro = valoresEnfoqueActuales.some((val, i) => val === musculo.id && i !== index); if (!yaSeleccionadoEnOtro) { selectEl.add(new Option(musculo.nombre, musculo.id)); } }); if (selectEl.querySelector(`option[value="${valorActualEsteSelect}"]`)) { selectEl.value = valorActualEsteSelect; } else { selectEl.value = ""; } }); }
+        function actualizarOpcionesEnfoqueYAplicarPreset(selectorCambiado) { actualizarOpcionesEnfoque(selectorCambiado.id); aplicarPresetSiEsNecesario(); }
+        function inicializarSelectorPresets() { const select = document.getElementById('presetVolumen'); select.innerHTML = ''; select.add(new Option("Personalizado (Original)", "PERSONALIZADO")); for (const presetName in datosValoresPresetUnico) { select.add(new Option(presetName.replace(/_/g, ' '), presetName)); } select.value = "PERSONALIZADO"; }
+
+        function manejarCambioPreset() {
+            const selectedPresetName = document.getElementById('presetVolumen').value;
+            if (selectedPresetName === "PERSONALIZADO") {
+                // Al cambiar a personalizado, seleccionamos todos por defecto
+                todosLosMusculos.forEach(musculo => {
+                    const chk = document.getElementById(`chk_${musculo.id}`);
+                    if (chk) chk.checked = true;
+                });
+                focusSelectIds.forEach(id => document.getElementById(id).value = "");
+            }
+            actualizarUIConfiguracion();
+            actualizarVisualizacionCuerpo(); // Actualizar el dibujo también
+        }
+
+        function aplicarPresetSiEsNecesario() { if (document.getElementById('presetVolumen').value !== "PERSONALIZADO") { aplicarPreset(); } }
+        function aplicarPreset() {
+            const selectedPresetName = document.getElementById('presetVolumen').value;
+            const musculosEnfocadosIds = focusSelectIds.map(id => document.getElementById(id).value).filter(Boolean);
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+
+            todosLosMusculos.forEach(musculo => {
+                if (!document.getElementById(`chk_${musculo.id}`)?.checked) return;
+
+                let seriesBase = 0;
+                if (selectedPresetName === "PERSONALIZADO") {
+                    seriesBase = musculo.seriesOriginal;
+                } else {
+                    seriesBase = datosValoresPresetUnico[selectedPresetName] || 0;
+                    if (musculosEnfocadosIds.includes(musculo.id)) {
+                        seriesBase += FOCUS_BOOST;
+                    }
+                }
+
+                for (let i = 0; i < numSemanas; i++) {
+                    const inputSemana = document.getElementById(`series_w${i}_${musculo.id}`);
+                    if (inputSemana) {
+                        // El valor es plano por defecto, sin incrementos automáticos.
+                        inputSemana.value = seriesBase;
+                    }
+                }
+            });
+        }
+        function actualizarUIConfiguracion() {
+            focusSelectIds.forEach(selectId => {
+                const selectEl = document.getElementById(selectId);
+                if (selectEl.value && !document.getElementById(`chk_${selectEl.value}`).checked) {
+                    selectEl.value = "";
+                }
+            });
+            actualizarOpcionesEnfoque();
+            generarTablaConfiguracionMusculos();
+        }
+        function inicializarDiasDisponiblesCheckboxes() { const container = document.getElementById('diasDisponiblesContainer'); container.innerHTML = ''; diasSemana.forEach(dia => { const label = document.createElement('label'); const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.id = `chk_disponible_${dia}`; checkbox.checked = diasEntrenamientoDisponibles[dia]; checkbox.onchange = (event) => { diasEntrenamientoDisponibles[dia] = event.target.checked; if (currentStep === 4) { renderizarResaltadoDiasDisponiblesEnTablaDistribucion(); } }; label.appendChild(checkbox); label.appendChild(document.createTextNode(dia)); container.appendChild(label); }); }
+        function generarTablaConfiguracionMusculos() {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value) || 4;
+            const tabla = document.getElementById('tablaConfiguracionMusculos');
+            const thead = tabla.getElementsByTagName('thead')[0];
+            const tbody = tabla.getElementsByTagName('tbody')[0];
+
+            thead.innerHTML = '';
+            tbody.innerHTML = '';
+
+            // Generar nuevo encabezado dinámico con columna de acciones
+            const headerRow = thead.insertRow();
+            headerRow.insertCell().textContent = 'Grupo Muscular';
+            for (let i = 0; i < numSemanas; i++) {
+                headerRow.insertCell().textContent = `Series Sem. ${i + 1}`;
+            }
+            headerRow.insertCell().textContent = 'Acciones Rápidas';
+
+            // Generar filas con inputs y botones de automatización
+            todosLosMusculos.forEach(musculo => {
+                const checkbox = document.getElementById(`chk_${musculo.id}`);
+                if (checkbox && checkbox.checked) {
+                    const row = tbody.insertRow();
+                    row.dataset.muscleId = musculo.id;
+                    row.insertCell().textContent = musculo.nombre;
+                    row.cells[0].classList.add('muscle-name');
+
+                    for (let i = 0; i < numSemanas; i++) {
+                        const cell = row.insertCell();
+                        const input = document.createElement('input');
+                        input.type = 'number';
+                        input.id = `series_w${i}_${musculo.id}`;
+                        input.min = "0";
+                        input.classList.add('series-input');
+                        cell.appendChild(input);
+                    }
+
+                    // Celda de botones de automatización
+                    const actionCell = row.insertCell();
+                    actionCell.classList.add('series-automation-cell');
+                    actionCell.innerHTML = `
+                        <button title="Copiar valor de Sem. 1 a todas" onclick="automatizarSeries('${musculo.id}', 'flat')"> Plano </button>
+                        <button title="Aumentar +1 serie cada semana" onclick="automatizarSeries('${musculo.id}', 'inc')"> +1 </button>
+                        <button title="Aumentar +1 serie cada 2 semanas" onclick="automatizarSeries('${musculo.id}', 'inc_bi')"> +1/2s </button>
+                        <button title="Disminuir -1 serie cada semana" onclick="automatizarSeries('${musculo.id}', 'dec')"> -1 </button>
+                    `;
+                }
+            });
+            aplicarPreset();
+        }
+
+        function automatizarSeries(musculoId, patron) {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+            const inputSemana1 = document.getElementById(`series_w0_${musculoId}`);
+            if (!inputSemana1) return;
+
+            const valorInicial = parseInt(inputSemana1.value) || 0;
+
+            for (let i = 1; i < numSemanas; i++) {
+                const inputSemanaActual = document.getElementById(`series_w${i}_${musculoId}`);
+                if (inputSemanaActual) {
+                    let nuevoValor = valorInicial;
+                    switch (patron) {
+                        case 'flat':
+                            nuevoValor = valorInicial;
+                            break;
+                        case 'inc':
+                            nuevoValor = valorInicial + i;
+                            break;
+                        case 'dec':
+                            nuevoValor = valorInicial - i;
+                            break;
+                        case 'inc_bi':
+                            nuevoValor = valorInicial + Math.floor(i / 2);
+                            break;
+                    }
+                    inputSemanaActual.value = Math.max(0, nuevoValor); // Evitar valores negativos
+                }
+            }
+        }
+
+        function inicializarEstructuraDistribucionSemanal() {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value) || 4;
+            todosLosMusculos.forEach(musculo => {
+                musculo.distribucionSemanal = [];
+                musculo.ejerciciosSeleccionados = [];
+                for (let i = 0; i < numSemanas; i++) {
+                    musculo.distribucionSemanal.push({
+                        dias: { L: false, Ma: false, Mi: false, J: false, V: false, S: false, D: false },
+                        frecuencia: 0, seriesPorSesionTexto: "0", seriesDistribuidas: {},
+                        ejercicios: 0, volumenEfectivo: 0, ejerciciosManual: false
+                    });
+                    const semanaConDias = {}; // Estructura para ejerciciosSeleccionados
+                    diasSemana.forEach(dia => semanaConDias[dia] = []); // Cada día es un array de ejercicios
+                    musculo.ejerciciosSeleccionados.push(semanaConDias);
+                }
+            });
+        }
+
+        function generarTablaDistribucion(semanaIndex) {
+            currentDistributionWeekIndex = semanaIndex;
+            document.getElementById('tituloDistribucionSemanal').textContent = `Paso 5.${semanaIndex + 1}: Distribución Semana ${semanaIndex + 1}`;
+            const tbody = document.getElementById('tablaDistribucion').getElementsByTagName('tbody')[0];
+            tbody.innerHTML = '';
+
+            crearColumnasResumenDiarioSiNoExisten();
+
+            // 1. Agrupar músculos por patrón de entrenamiento
+            const muscleGroups = new Map();
+            todosLosMusculos.forEach(musculo => {
+                const chkGeneral = document.getElementById(`chk_${musculo.id}`);
+                if (chkGeneral && chkGeneral.checked) {
+                    if (!musculo.distribucionSemanal[semanaIndex]) {
+                        musculo.distribucionSemanal[semanaIndex] = { dias: { L: false, Ma: false, Mi: false, J: false, V: false, S: false, D: false }, frecuencia: 0, seriesPorSesionTexto: "0", seriesDistribuidas: {}, ejercicios: 0, volumenEfectivo: 0 };
+                    }
+                    const diasEntrenados = diasSemana.filter(dia => musculo.distribucionSemanal[semanaIndex].dias[dia]);
+                    const groupKey = diasEntrenados.join('-'); // Crea una clave única como "L-Mi-V"
+
+                    if (!muscleGroups.has(groupKey)) {
+                        muscleGroups.set(groupKey, []);
+                    }
+                    muscleGroups.get(groupKey).push(musculo);
+                }
+            });
+
+            // 2. Ordenar los grupos: primero los que tienen días, luego los que no, y alfabéticamente
+            const sortedGroups = Array.from(muscleGroups.entries()).sort(([keyA], [keyB]) => {
+                if (keyA === "" && keyB !== "") return 1; // Mover grupos vacíos al final
+                if (keyA !== "" && keyB === "") return -1;
+                return keyA.localeCompare(keyB); // Ordenar alfabéticamente los demás
+            });
+
+            // 3. Renderizar la tabla por grupos
+            let isFirstGroupRendered = false;
+            sortedGroups.forEach(([key, group]) => {
+                // Añadir separador visual entre grupos, excepto antes del primero
+                if (isFirstGroupRendered && key !== "") {
+                    const separatorRow = tbody.insertRow();
+                    const cell = separatorRow.insertCell();
+                    cell.colSpan = 14; // Número total de columnas en la tabla
+                    cell.style.height = '1px';
+                    cell.style.padding = '0';
+                    cell.style.backgroundColor = 'var(--border-color-strong)';
+                }
+
+                group.forEach(musculo => {
+                    const inputSeriesS1 = document.getElementById(`seriesS1_${musculo.id}`);
+                    const inputIncremento = document.getElementById(`incrementoSemanas_${musculo.id}`);
+                    const seriesBase = inputSeriesS1 ? parseInt(inputSeriesS1.value) || 0 : 0;
+                    const incremento = inputIncremento ? parseInt(inputIncremento.value) || 0 : 0;
+                    const volumenSemanaObjetivo = Math.max(0, seriesBase + (semanaIndex * incremento));
+
+                    const row = tbody.insertRow();
+                    row.id = `dist_${musculo.id}_s${semanaIndex}`;
+
+                    const cellCheck = row.insertCell();
+                    cellCheck.id = `check_complete_cell_${musculo.id}_s${semanaIndex}`;
+                    cellCheck.style.textAlign = 'center';
+                    cellCheck.style.width = '25px';
+
+                    row.insertCell().textContent = musculo.nombre;
+                    row.cells[1].classList.add('muscle-name');
+                    row.insertCell().textContent = volumenSemanaObjetivo;
+                    row.cells[2].id = `vol_obj_${musculo.id}_s${semanaIndex}`;
+                    row.cells[2].classList.add('numeric-cell');
+                    row.insertCell().id = `vol_efec_${musculo.id}_s${semanaIndex}`;
+                    row.cells[3].classList.add('numeric-cell');
+                    row.insertCell().id = `sxs_texto_${musculo.id}_s${semanaIndex}`;
+                    row.cells[4].classList.add('series-dist-cell');
+                    diasSemana.forEach((dia) => {
+                        const cell = row.insertCell();
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.classList.add('day-check');
+                        checkbox.checked = musculo.distribucionSemanal[semanaIndex].dias[dia];
+                        checkbox.onchange = (event) => {
+                            musculo.distribucionSemanal[semanaIndex].dias[dia] = event.target.checked;
+                            // Re-generar la tabla para reflejar la nueva agrupación
+                            generarTablaDistribucion(semanaIndex);
+                        };
+                        cell.appendChild(checkbox);
+                    });
+                    row.insertCell().id = `freq_${musculo.id}_s${semanaIndex}`;
+                    row.cells[diasSemana.length + 5].classList.add('numeric-cell');
+
+                    const cellEjercicios = row.insertCell();
+                    cellEjercicios.id = `ejer_cell_${musculo.id}_s${semanaIndex}`;
+                    cellEjercicios.classList.add('numeric-cell');
+                    const inputEjercicios = document.createElement('input');
+                    inputEjercicios.type = 'number';
+                    inputEjercicios.id = `input_ejer_${musculo.id}_s${semanaIndex}`;
+                    inputEjercicios.min = "0";
+                    inputEjercicios.style.width = '60px';
+                    inputEjercicios.style.padding = '8px';
+                    inputEjercicios.style.textAlign = 'center';
+                    inputEjercicios.onchange = () => actualizarEjerciciosManualmente(musculo.id, semanaIndex);
+                    cellEjercicios.appendChild(inputEjercicios);
+
+                    actualizarFilaDistribucion(musculo.id, semanaIndex);
+                });
+                if (group.length > 0) isFirstGroupRendered = true;
+            });
+
+            renderizarResaltadoDiasDisponiblesEnTablaDistribucion();
+            actualizarBotonesNavegacionDistribucion();
+            actualizarResumenDiarioYEstimacionTiempo(semanaIndex);
+        }
+        function renderizarResaltadoDiasDisponiblesEnTablaDistribucion() {
+            const tabla = document.getElementById('tablaDistribucion');
+            const thead = tabla.querySelector('thead');
+            const tbody = tabla.querySelector('tbody');
+            if (!thead || !tbody) return;
+
+            diasSemana.forEach((dia, diaIndex) => {
+                const thDia = thead.querySelector(`tr th:nth-child(${diaIndex + 6})`);
+                if (thDia) {
+                    if (diasEntrenamientoDisponibles[dia]) {
+                        thDia.classList.add('dia-disponible');
+                    } else {
+                        thDia.classList.remove('dia-disponible');
+                    }
+                }
+            });
+
+            const rows = tbody.querySelectorAll('tr');
+            rows.forEach(row => {
+                diasSemana.forEach((dia, diaIndex) => {
+                    // Columnas: Check(1), Músculo(2), Vol.Obj(3), Vol.Efec(4), SxS(5), Lunes(6)...
+                    const cell = row.querySelector(`td:nth-child(${diaIndex + 6})`);
+                    if (cell) {
+                        if (diasEntrenamientoDisponibles[dia]) {
+                            cell.classList.add('dia-entrenamiento-marcado');
+                        } else {
+                            cell.classList.remove('dia-entrenamiento-marcado');
+                        }
+                    }
+                });
+            });
+        }
+        function actualizarFilaDistribucion(musculoId, semanaIndex) {
+            const musculo = todosLosMusculos.find(m => m.id === musculoId);
+            const distribucionActual = musculo.distribucionSemanal[semanaIndex];
+
+            // LEER DIRECTAMENTE DEL INPUT SEMANAL CORRESPONDIENTE
+            const inputSeriesSemana = document.getElementById(`series_w${semanaIndex}_${musculoId}`);
+            const volumenObjetivo = inputSeriesSemana ? parseInt(inputSeriesSemana.value) || 0 : 0;
+
+            document.getElementById(`vol_obj_${musculoId}_s${semanaIndex}`).textContent = volumenObjetivo;
+            distribucionActual.frecuencia = 0;
+            const diasEntrenados = [];
+            diasSemana.forEach(dia => {
+                if (distribucionActual.dias[dia]) {
+                    distribucionActual.frecuencia++;
+                    diasEntrenados.push(dia);
+                }
+            });
+            distribucionActual.seriesDistribuidas = {};
+            let seriesPorSesionTexto = "0";
+            let maxSeriesEnUnaSesion = 0;
+            if (distribucionActual.frecuencia > 0 && volumenObjetivo > 0) {
+                const seriesBasePorSesion = Math.floor(volumenObjetivo / distribucionActual.frecuencia);
+                let restoSeries = volumenObjetivo % distribucionActual.frecuencia;
+                const seriesTextoArray = [];
+                diasEntrenados.forEach(dia => {
+                    let seriesEsteDia = seriesBasePorSesion;
+                    if (restoSeries > 0) {
+                        seriesEsteDia++;
+                        restoSeries--;
+                    }
+                    distribucionActual.seriesDistribuidas[dia] = seriesEsteDia;
+                    seriesTextoArray.push(seriesEsteDia);
+                    if (seriesEsteDia > maxSeriesEnUnaSesion) {
+                        maxSeriesEnUnaSesion = seriesEsteDia;
+                    }
+                });
+                seriesPorSesionTexto = seriesTextoArray.join('/');
+            } else {
+                diasSemana.forEach(dia => distribucionActual.seriesDistribuidas[dia] = 0);
+            }
+            distribucionActual.seriesPorSesionTexto = seriesPorSesionTexto;
+            distribucionActual.volumenEfectivo = Object.values(distribucionActual.seriesDistribuidas).reduce((sum, val) => sum + val, 0);
+
+            if (!distribucionActual.ejerciciosManual) {
+                distribucionActual.ejercicios = (maxSeriesEnUnaSesion > 0) ? 2 : 0;
+            }
+
+            document.getElementById(`sxs_texto_${musculoId}_s${semanaIndex}`).textContent = distribucionActual.seriesPorSesionTexto;
+            document.getElementById(`vol_efec_${musculoId}_s${semanaIndex}`).textContent = distribucionActual.volumenEfectivo;
+            document.getElementById(`freq_${musculoId}_s${semanaIndex}`).textContent = distribucionActual.frecuencia;
+            document.getElementById(`input_ejer_${musculoId}_s${semanaIndex}`).value = distribucionActual.ejercicios;
+
+            const checkCell = document.getElementById(`check_complete_cell_${musculoId}_s${semanaIndex}`);
+            if (checkCell) {
+                if (distribucionActual.volumenEfectivo >= volumenObjetivo && volumenObjetivo > 0) {
+                    checkCell.innerHTML = '<span class="series-completadas-check">✓</span>';
+                } else {
+                    checkCell.innerHTML = '';
+                }
+            }
+            actualizarResumenDiarioYEstimacionTiempo(semanaIndex);
+        }
+
+        function actualizarEjerciciosManualmente(musculoId, semanaIndex) {
+            const musculo = todosLosMusculos.find(m => m.id === musculoId);
+            const input = document.getElementById(`input_ejer_${musculoId}_s${semanaIndex}`);
+            const nuevoValor = parseInt(input.value) || 0;
+
+            musculo.distribucionSemanal[semanaIndex].ejercicios = nuevoValor;
+            musculo.distribucionSemanal[semanaIndex].ejerciciosManual = true;
+        }
+
+        function navegarDistribucion(direccion) {
+            const numSemanasMesociclo = parseInt(document.getElementById('semanasMesociclo').value);
+            let nuevaSemanaIndex = currentDistributionWeekIndex + direccion;
+            if (direccion === 1) {
+                if (nuevaSemanaIndex < numSemanasMesociclo) {
+                    todosLosMusculos.forEach(musculo => {
+                        if (document.getElementById(`chk_${musculo.id}`).checked && musculo.distribucionSemanal[currentDistributionWeekIndex] && musculo.distribucionSemanal[nuevaSemanaIndex]) {
+                            for (const dia of diasSemana) {
+                                musculo.distribucionSemanal[nuevaSemanaIndex].dias[dia] = musculo.distribucionSemanal[currentDistributionWeekIndex].dias[dia];
+                            }
+                        }
+                    });
+                    generarTablaDistribucion(nuevaSemanaIndex);
+                }
+            } else if (direccion === -1) {
+                if (nuevaSemanaIndex >= 0) generarTablaDistribucion(nuevaSemanaIndex);
+                else cambiarPaso(3);
+            }
+        }
+        function actualizarBotonesNavegacionDistribucion() {
+            const numSemanasMesociclo = parseInt(document.getElementById('semanasMesociclo').value);
+            const btnAnterior = document.getElementById('btnDistribucionAnterior');
+            const btnSiguiente = document.getElementById('btnDistribucionSiguiente');
+            const btnSeleccionarEjercicios = document.getElementById('btnDistribucionSeleccionarEjercicios');
+
+            btnAnterior.textContent = (currentDistributionWeekIndex === 0) ? "Anterior (Volumen)" : `Semana Anterior (${currentDistributionWeekIndex})`;
+            btnAnterior.onclick = () => navegarDistribucion(-1);
+
+            if (currentDistributionWeekIndex < numSemanasMesociclo - 1) {
+                btnSiguiente.classList.remove('hidden');
+                btnSeleccionarEjercicios.classList.add('hidden');
+                btnSiguiente.textContent = `Siguiente (Semana ${currentDistributionWeekIndex + 2})`;
+            } else {
+                btnSiguiente.classList.add('hidden');
+                btnSeleccionarEjercicios.classList.remove('hidden');
+            }
+        }
+
+        function obtenerNombreCompletoDia(diaAbr) {
+            const mapeoDias = { L: "Lunes", Ma: "Martes", Mi: "Miércoles", J: "Jueves", V: "Viernes", S: "Sábado", D: "Domingo" };
+            return mapeoDias[diaAbr] || diaAbr;
+        }
+
+        function crearColumnasResumenDiarioSiNoExisten() {
+            const contenedor = document.getElementById('contenedorResumenDiario');
+            if (!contenedor || contenedor.childElementCount > 0) {
+                if (contenedor && contenedor.childElementCount > 0 && !document.getElementById('tiempoPorSerie').dataset.listenerAttached) {
+                } else if (!contenedor) {
+                    return;
+                } else if (contenedor.childElementCount > 0) {
+                    return;
+                }
+            }
+
+            contenedor.innerHTML = '';
+
+            diasSemana.forEach(diaAbr => {
+                const nombreDiaCompleto = obtenerNombreCompletoDia(diaAbr);
+                const diaColumna = document.createElement('div');
+                diaColumna.classList.add('resumen-dia-columna');
+
+                const tituloDia = document.createElement('h4');
+                tituloDia.textContent = nombreDiaCompleto;
+                diaColumna.appendChild(tituloDia);
+
+                const listaMusculos = document.createElement('ul');
+                listaMusculos.id = `resumenDia_${diaAbr}`;
+                diaColumna.appendChild(listaMusculos);
+
+                const pTiempoTotal = document.createElement('p');
+                pTiempoTotal.innerHTML = `<strong>Tiempo total:</strong> <span id="tiempoTotalDia_${diaAbr}">0 min</span>`;
+                diaColumna.appendChild(pTiempoTotal);
+
+                contenedor.appendChild(diaColumna);
+            });
+
+            const inputTiempo = document.getElementById('tiempoPorSerie');
+            if (inputTiempo && !inputTiempo.dataset.listenerAttached) {
+                inputTiempo.addEventListener('input', () => {
+                    if (currentStep === 4) {
+                        actualizarResumenDiarioYEstimacionTiempo(currentDistributionWeekIndex);
+                    }
+                });
+                inputTiempo.dataset.listenerAttached = 'true';
+            }
+        }
+
+        function actualizarResumenDiarioYEstimacionTiempo(semanaIndex) {
+            const inputTiempoPorSerie = document.getElementById('tiempoPorSerie');
+            const tiempoPorSerie = (inputTiempoPorSerie && inputTiempoPorSerie.value) ? parseFloat(inputTiempoPorSerie.value) : 0;
+
+            const spanNumeroSemana = document.getElementById('resumenSemanaActualNumero');
+            if (spanNumeroSemana) {
+                spanNumeroSemana.textContent = semanaIndex + 1;
+            }
+
+            diasSemana.forEach(diaAbr => {
+                const ulResumenDia = document.getElementById(`resumenDia_${diaAbr}`);
+                const spanTiempoTotalDia = document.getElementById(`tiempoTotalDia_${diaAbr}`);
+
+                if (!ulResumenDia || !spanTiempoTotalDia) return;
+
+                ulResumenDia.innerHTML = '';
+                let seriesTotalesDelDia = 0;
+
+                todosLosMusculos.forEach(musculo => {
+                    const chkGeneral = document.getElementById(`chk_${musculo.id}`);
+                    if (chkGeneral && chkGeneral.checked &&
+                        musculo.distribucionSemanal && musculo.distribucionSemanal[semanaIndex]) {
+                        const distribucionActual = musculo.distribucionSemanal[semanaIndex];
+                        const seriesEsteDiaParaMusculo = (distribucionActual.seriesDistribuidas && distribucionActual.seriesDistribuidas[diaAbr]) ? distribucionActual.seriesDistribuidas[diaAbr] : 0;
+
+                        if (distribucionActual.dias[diaAbr] && seriesEsteDiaParaMusculo > 0) {
+                            const li = document.createElement('li');
+                            li.textContent = `${musculo.nombre}: ${seriesEsteDiaParaMusculo} series`;
+                            ulResumenDia.appendChild(li);
+                            seriesTotalesDelDia += seriesEsteDiaParaMusculo;
+                        }
+                    }
+                });
+
+                const tiempoTotalEstimadoDia = seriesTotalesDelDia * tiempoPorSerie;
+                spanTiempoTotalDia.textContent = `${tiempoTotalEstimadoDia.toFixed(1)} min`;
+            });
+        }
+
+
+        function inicializarSelectoresDefecto() {
+            const selectDefaultRIR = document.getElementById('defaultRIR');
+            const selectDefaultRepeticiones = document.getElementById('defaultRepeticiones');
+            const selectDefaultDescanso = document.getElementById('defaultDescanso');
+
+            selectDefaultRIR.innerHTML = '';
+            opcionesRIRBase.forEach(op => selectDefaultRIR.add(new Option(op, op)));
+            selectDefaultRIR.value = "";
+
+            selectDefaultRepeticiones.innerHTML = '';
+            actualizarOpcionesRepeticionesDefecto();
+
+            selectDefaultDescanso.innerHTML = '';
+            selectDefaultDescanso.add(new Option("", ""));
+            for (let i = 30; i <= 240; i += 30) {
+                selectDefaultDescanso.add(new Option(`${i} seg`, i));
+            }
+            selectDefaultDescanso.value = "";
+
+            selectDefaultRIR.onchange = actualizarOpcionesRepeticionesDefecto;
+        }
+
+        function actualizarOpcionesRepeticionesDefecto() {
+            const selectDefaultRIR = document.getElementById('defaultRIR');
+            const selectDefaultRepeticiones = document.getElementById('defaultRepeticiones');
+            actualizarOpcionesRepeticiones(selectDefaultRIR, selectDefaultRepeticiones);
+        }
+
+        function aplicarValoresDefectoASemana() {
+            const defaultRIRValue = document.getElementById('defaultRIR').value;
+            const defaultRepValue = document.getElementById('defaultRepeticiones').value;
+            const defaultDescansoValue = document.getElementById('defaultDescanso').value;
+
+            if (defaultRIRValue === "" && defaultRepValue === "" && defaultDescansoValue === "") {
+                alert("Por favor, selecciona al menos un valor por defecto (RIR, Reps o Descanso) antes de aplicar.");
+                return;
+            }
+
+            const semanaActual = currentExerciseSelectionWeekIndex;
+            todosLosMusculos.forEach(musculo => {
+                if (!document.getElementById(`chk_${musculo.id}`).checked) return;
+                if (!musculo.ejerciciosSeleccionados[semanaActual]) return;
+
+                Object.keys(musculo.ejerciciosSeleccionados[semanaActual]).forEach(dia => {
+                    if (musculo.ejerciciosSeleccionados[semanaActual][dia]) {
+                        musculo.ejerciciosSeleccionados[semanaActual][dia].forEach((ejercicioData, indexEnArrayDia) => { // 'index' aquí es el índice real en el array del día
+                            // Aplicar solo si NO es un ejercicio "OTRO"
+                            if (ejercicioData && !ejercicioData.esOtro) {
+                                // Para obtener el ID del elemento DOM, necesitamos el índice del ejercicio *de fuerza* dentro de ese día.
+                                // Este es un poco más complejo porque el 'index' aquí es el índice global en el array del día,
+                                // que puede incluir ejercicios "OTROS". Necesitamos encontrar el índice secuencial de este ejercicio de fuerza.
+                                let fuerzaEjCounter = 0;
+                                for (let k = 0; k < musculo.ejerciciosSeleccionados[semanaActual][dia].length; k++) {
+                                    if (k === indexEnArrayDia) break; // Llegamos al ejercicio actual
+                                    if (!musculo.ejerciciosSeleccionados[semanaActual][dia][k].esOtro) fuerzaEjCounter++;
+                                }
+                                const fuerzaEjIndex = fuerzaEjCounter; // Este es el índice usado en los IDs de los elementos de fuerza
+
+                                const selectEjercicioEl = document.getElementById(`sel_ej_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+                                if (selectEjercicioEl && selectEjercicioEl.value !== "") {
+                                    const selectRIREl = document.getElementById(`sel_rir_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+                                    const selectRepEl = document.getElementById(`sel_rep_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+                                    const selectDescansoEl = document.getElementById(`sel_descanso_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+
+                                    if (selectRIREl && defaultRIRValue !== "") {
+                                        selectRIREl.value = defaultRIRValue;
+                                        actualizarOpcionesRepeticiones(selectRIREl, selectRepEl);
+                                    }
+                                    if (selectRepEl && defaultRepValue !== "") {
+                                        if (Array.from(selectRepEl.options).some(opt => opt.value === defaultRepValue)) {
+                                            selectRepEl.value = defaultRepValue;
+                                        } else if (selectRepEl.options.length > 0 && selectRepEl.options[0].value !== "") {
+                                            selectRepEl.value = selectRepEl.options[0].value;
+                                        } else if (selectRepEl.options.length > 1 && selectRepEl.options[0].value === "") {
+                                            selectRepEl.value = selectRepEl.options[1].value;
+                                        }
+                                    }
+                                    if (selectDescansoEl && defaultDescansoValue !== "") {
+                                        selectDescansoEl.value = defaultDescansoValue;
+                                    }
+
+                                    const event = new Event('change', { bubbles: true });
+                                    if (selectRepEl) selectRepEl.dispatchEvent(event);
+                                    if (selectRIREl) selectRIREl.dispatchEvent(event);
+                                    if (selectDescansoEl) selectDescansoEl.dispatchEvent(event); // Disparar para actualizar datos
+
+                                    const inputPesoEl = document.getElementById(`sel_peso_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+                                    if (inputPesoEl) {
+                                        ejercicioData.peso = inputPesoEl.value;
+                                    }
+                                    const selectProgEl = document.getElementById(`sel_prog_${musculo.id}_s${semanaActual}_${dia}_${fuerzaEjIndex}`);
+                                    if (selectProgEl) selectProgEl.dispatchEvent(event);
+                                }
+                            }
+                        });
+                    }
+                });
+            });
+            alert("Valores por defecto aplicados a los ejercicios de fuerza de esta semana.");
+        }
+
+
+        function actualizarOpcionesRepeticiones(selectRIR, selectRepeticiones) {
+            const rirSeleccionado = selectRIR.value;
+            let opcionesRepsActuales = [...opcionesRepeticionesGeneralesBase];
+
+            if (opcionesRepeticionesTecnicasEspeciales[rirSeleccionado]) {
+                opcionesRepsActuales = [...opcionesRepeticionesTecnicasEspeciales[rirSeleccionado]];
+            }
+
+            const valorActualReps = selectRepeticiones.value;
+            selectRepeticiones.innerHTML = "";
+            opcionesRepsActuales.forEach(op => {
+                const option = new Option(op, op);
+                selectRepeticiones.add(option);
+            });
+
+            if (opcionesRepsActuales.includes(valorActualReps)) {
+                selectRepeticiones.value = valorActualReps;
+            } else if (opcionesRepsActuales.length > 0 && opcionesRepsActuales[0] !== "") {
+                selectRepeticiones.value = opcionesRepsActuales[0];
+            } else if (opcionesRepsActuales.length > 1 && opcionesRepsActuales[0] === "" && opcionesRepsActuales[1] !== "") {
+                selectRepeticiones.value = opcionesRepsActuales[1];
+            }
+            else {
+                selectRepeticiones.value = "";
+            }
+        }
+
+        function parseRIRToNumber(rirString) {
+            if (!rirString || typeof rirString !== 'string') return null;
+            const match = rirString.match(/RIR (\d+)/i);
+            return match ? parseInt(match[1]) : null;
+        }
+
+        function formatRIRFromNumber(rirNumber) {
+            return rirNumber !== null ? `RIR ${rirNumber}` : "";
+        }
+
+        function parseRepsRange(repsString) {
+            if (!repsString || typeof repsString !== 'string') return { min: null, max: null, esRango: false, original: repsString };
+            const trimmed = repsString.trim();
+            if (trimmed.toLowerCase() === "amrap") return { min: "AMRAP", max: "AMRAP", esRango: false, original: trimmed };
+
+            const rangeMatch = trimmed.match(/^(\d+)\s*a\s*(\d+)$/i);
+            if (rangeMatch) {
+                return { min: parseInt(rangeMatch[1]), max: parseInt(rangeMatch[2]), esRango: true, original: trimmed };
+            }
+            const singleMatch = trimmed.match(/^(\d+)$/);
+            if (singleMatch) {
+                return { min: parseInt(singleMatch[1]), max: parseInt(singleMatch[1]), esRango: false, original: trimmed };
+            }
+            return { min: null, max: null, esRango: false, original: trimmed };
+        }
+
+        function formatReps(min, max, esRangoOriginal, originalSiNoNumerico) {
+            if (min === "AMRAP") return "AMRAP";
+            if (min === null || max === null) return originalSiNoNumerico || "";
+
+            if (esRangoOriginal) {
+                return `${Math.round(min)} a ${Math.round(max)}`;
+            } else {
+                return `${Math.round(min)}`;
+            }
+        }
+
+        function generarTablaSeleccionEjercicios(semanaIndex) {
+            currentExerciseSelectionWeekIndex = semanaIndex;
+            document.getElementById('tituloSeleccionEjercicios').textContent = `Paso 6.${semanaIndex + 1}: Selección de Ejercicios - Semana ${semanaIndex + 1}`;
+            const tbody = document.getElementById('tablaSeleccionEjercicios').getElementsByTagName('tbody')[0];
+            tbody.innerHTML = '';
+            inicializarSelectoresDefecto();
+
+            todosLosMusculos.forEach(musculo => {
+                const chkGeneral = document.getElementById(`chk_${musculo.id}`);
+                if (!chkGeneral || !chkGeneral.checked || !musculo.distribucionSemanal[semanaIndex]) return;
+
+                const distribucionSemanaActual = musculo.distribucionSemanal[semanaIndex];
+                const numEjerciciosPorSesion = distribucionSemanaActual.ejercicios;
+
+                const diasEntrenadosSemanaActual = diasSemana.filter(dia => distribucionSemanaActual.dias[dia] && (distribucionSemanaActual.seriesDistribuidas[dia] || 0) > 0);
+
+                const row = tbody.insertRow();
+                const cellMuscleInfo = row.insertCell();
+                cellMuscleInfo.classList.add('muscle-name');
+                cellMuscleInfo.style.verticalAlign = 'top';
+
+                const seriesBaseInput = document.getElementById(`seriesS1_${musculo.id}`);
+                const incrementoInput = document.getElementById(`incrementoSemanas_${musculo.id}`);
+                const seriesBase = seriesBaseInput ? parseInt(seriesBaseInput.value) || 0 : 0;
+                const incremento = incrementoInput ? parseInt(incrementoInput.value) || 0 : 0;
+                const volumenObjetivoEstaSemana = Math.max(0, seriesBase + (semanaIndex * incremento));
+
+                cellMuscleInfo.innerHTML = `<strong>${musculo.nombre.toUpperCase()}</strong><small>Vol. Obj. Sem ${semanaIndex + 1}: ${volumenObjetivoEstaSemana}</small><small>Dist. Series Sem ${semanaIndex + 1}: ${distribucionSemanaActual.seriesPorSesionTexto || 'N/A'}</small><small>Ejercicios x Sesión Sem ${semanaIndex + 1}: ${numEjerciciosPorSesion}</small>`;
+
+                const cellDaysExercises = row.insertCell();
+                cellDaysExercises.classList.add('exercise-selection-cell-detailed');
+
+                diasEntrenadosSemanaActual.forEach(dia => {
+                    const totalSeriesEsteDia = distribucionSemanaActual.seriesDistribuidas[dia] || 0;
+                    const dayBlock = document.createElement('div');
+                    dayBlock.classList.add('day-exercise-block');
+                    dayBlock.id = `day_block_${musculo.id}_s${semanaIndex}_${dia}`;
+                    dayBlock.innerHTML = `<h4>${obtenerNombreCompletoDia(dia).toUpperCase()} (${totalSeriesEsteDia} series para ${musculo.nombre})</h4>`;
+
+                    if (!musculo.ejerciciosSeleccionados[semanaIndex]) musculo.ejerciciosSeleccionados[semanaIndex] = {};
+                    if (!musculo.ejerciciosSeleccionados[semanaIndex][dia]) musculo.ejerciciosSeleccionados[semanaIndex][dia] = [];
+
+                    let currentEjerciciosDeFuerzaEnArray = musculo.ejerciciosSeleccionados[semanaIndex][dia].filter(ej => !ej.esOtro);
+                    if (currentEjerciciosDeFuerzaEnArray.length !== numEjerciciosPorSesion) {
+                        const nuevosEjerciciosFuerza = Array(numEjerciciosPorSesion).fill(null).map(() => ({
+                            id: null, nombre: null, link: null, descripcion: null, seriesAsignadas: 0,
+                            rangoRepeticiones: "", rirOIntensidad: "", peso: "", tempo: "", descanso: "", esOtro: false, categoriaOriginal: null, valorMedida: "", unidadMedida: "notas_duracion",
+                            tipoProgresionDefinida: "manual", semanaInicioProgresionDefinida: null, valoresBaseProgresionDefinida: null
+                        }));
+                        for (let k = 0; k < Math.min(currentEjerciciosDeFuerzaEnArray.length, numEjerciciosPorSesion); k++) {
+                            if (currentEjerciciosDeFuerzaEnArray[k]) nuevosEjerciciosFuerza[k] = { ...currentEjerciciosDeFuerzaEnArray[k] };
+                        }
+                        musculo.ejerciciosSeleccionados[semanaIndex][dia] = [
+                            ...nuevosEjerciciosFuerza,
+                            ...musculo.ejerciciosSeleccionados[semanaIndex][dia].filter(ej => ej.esOtro)
+                        ];
+                    }
+
+                    let fuerzaEjIndexContador = 0; // Contador para los IDs de los elementos de fuerza
+                    musculo.ejerciciosSeleccionados[semanaIndex][dia].forEach((ejercicioData, indexEnArrayDia) => {
+                        if (!ejercicioData.esOtro) {
+                            // Es un ejercicio de fuerza
+                            const seriesParaEsteEjercicio = Math.floor(totalSeriesEsteDia / numEjerciciosPorSesion) + (fuerzaEjIndexContador < (totalSeriesEsteDia % numEjerciciosPorSesion) ? 1 : 0);
+                            if (seriesParaEsteEjercicio === 0 && totalSeriesEsteDia > 0 && numEjerciciosPorSesion > 0) { // Si numEjerciciosPorSesion es 0, esto no debería ejecutarse
+                                fuerzaEjIndexContador++;
+                                return;
+                            }
+
+                            const exerciseItemDiv = document.createElement('div');
+                            exerciseItemDiv.classList.add('exercise-selector-item');
+
+                            const seriesSpan = document.createElement('span');
+                            seriesSpan.classList.add('series-count');
+                            seriesSpan.textContent = `${seriesParaEsteEjercicio} series`;
+                            exerciseItemDiv.appendChild(seriesSpan);
+
+                            const selectEjercicio = document.createElement('select');
+                            selectEjercicio.classList.add('exercise-select');
+                            selectEjercicio.id = `sel_ej_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            selectEjercicio.add(new Option("Selecciona ejercicio...", ""));
+                            const ejerciciosDisponibles = typeof baseDeEjercicios !== 'undefined' ? baseDeEjercicios : [];
+                            ejerciciosDisponibles.filter(ej => ej.musculoPrincipal === musculo.id).forEach(ej => selectEjercicio.add(new Option(ej.nombre, ej.id)));
+                            exerciseItemDiv.appendChild(selectEjercicio);
+
+                            const selectRIR = document.createElement('select');
+                            selectRIR.id = `sel_rir_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            opcionesRIRBase.forEach(op => selectRIR.add(new Option(op, op)));
+                            exerciseItemDiv.appendChild(selectRIR);
+
+                            const selectRepeticiones = document.createElement('select');
+                            selectRepeticiones.id = `sel_rep_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            exerciseItemDiv.appendChild(selectRepeticiones);
+
+                            const inputPeso = document.createElement('input');
+                            inputPeso.type = 'number';
+                            inputPeso.id = `sel_peso_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            inputPeso.classList.add('peso-input');
+                            inputPeso.placeholder = "Peso";
+                            inputPeso.min = "0";
+                            exerciseItemDiv.appendChild(inputPeso);
+
+                            const inputTempo = document.createElement('input');
+                            inputTempo.type = 'text';
+                            inputTempo.id = `sel_tempo_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            inputTempo.classList.add('tempo-input');
+                            inputTempo.placeholder = "Tempo";
+                            exerciseItemDiv.appendChild(inputTempo);
+
+                            const selectDescanso = document.createElement('select');
+                            selectDescanso.id = `sel_descanso_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            selectDescanso.classList.add('descanso-select');
+                            selectDescanso.add(new Option("Descanso", ""));
+                            for (let i = 30; i <= 240; i += 30) {
+                                selectDescanso.add(new Option(`${i}s`, i));
+                            }
+                            exerciseItemDiv.appendChild(selectDescanso);
+
+                            const selectProgresion = document.createElement('select');
+                            selectProgresion.id = `sel_prog_${musculo.id}_s${semanaIndex}_${dia}_${fuerzaEjIndexContador}`;
+                            selectProgresion.add(new Option("Manual", "manual"));
+                            selectProgresion.add(new Option("Lineal (+Peso)", "linealPeso"));
+                            selectProgresion.add(new Option("Lineal (+Reps)", "linealReps"));
+                            selectProgresion.add(new Option("Ondulante", "ondulante"));
+                            selectProgresion.add(new Option("Oleadas", "oleadas"));
+                            exerciseItemDiv.appendChild(selectProgresion);
+
+                            ejercicioData.seriesAsignadas = seriesParaEsteEjercicio;
+
+                            if (semanaIndex > 0 && musculo.ejerciciosSeleccionados[semanaIndex - 1]?.[dia]) {
+                                const ejFuerzaAnteriores = musculo.ejerciciosSeleccionados[semanaIndex - 1][dia].filter(e => !e.esOtro);
+                                if (ejFuerzaAnteriores[fuerzaEjIndexContador]) {
+                                    const ejAnteriorRef = ejFuerzaAnteriores[fuerzaEjIndexContador];
+                                    if (!ejercicioData.id && ejAnteriorRef.id) ejercicioData.id = ejAnteriorRef.id;
+                                    if (!ejercicioData.nombre && ejAnteriorRef.nombre) ejercicioData.nombre = ejAnteriorRef.nombre;
+                                    if (!ejercicioData.link && ejAnteriorRef.link) ejercicioData.link = ejAnteriorRef.link;
+                                    if (!ejercicioData.descripcion && ejAnteriorRef.descripcion) ejercicioData.descripcion = ejAnteriorRef.descripcion;
+                                }
+                            }
+                            selectEjercicio.value = ejercicioData.id || "";
+
+                            let pesoDeterminado = ejercicioData.peso || "";
+                            let repsDeterminadas = ejercicioData.rangoRepeticiones || "";
+                            let rirDeterminado = ejercicioData.rirOIntensidad || "";
+                            let tempoDeterminado = ejercicioData.tempo || "";
+                            let descansoDeterminado = ejercicioData.descanso || "";
+                            let tipoProgDeterminado = ejercicioData.tipoProgresionDefinida || "manual";
+                            let progSelectDisabled = false;
+
+                            let progActivaDetectada = { tipo: "manual", semanaOrigen: -1, valoresBase: null };
+                            for (let sAnterior = semanaIndex - 1; sAnterior >= 0; sAnterior--) {
+                                if (musculo.ejerciciosSeleccionados[sAnterior]?.[dia]) {
+                                    const ejFuerzaAnterioresSemanaPrevia = musculo.ejerciciosSeleccionados[sAnterior][dia].filter(e => !e.esOtro);
+                                    if (ejFuerzaAnterioresSemanaPrevia[fuerzaEjIndexContador]) {
+                                        const ejAnterior = ejFuerzaAnterioresSemanaPrevia[fuerzaEjIndexContador];
+                                        if (ejAnterior.tipoProgresionDefinida && ejAnterior.tipoProgresionDefinida !== "manual" && ejAnterior.semanaInicioProgresionDefinida === sAnterior) {
+                                            progActivaDetectada.tipo = ejAnterior.tipoProgresionDefinida;
+                                            progActivaDetectada.semanaOrigen = ejAnterior.semanaInicioProgresionDefinida;
+                                            progActivaDetectada.valoresBase = ejAnterior.valoresBaseProgresionDefinida;
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+
+                            if (progActivaDetectada.tipo !== "manual" && progActivaDetectada.valoresBase) {
+                                const semanaOrigen = progActivaDetectada.semanaOrigen;
+                                const valoresBase = progActivaDetectada.valoresBase;
+                                const difSemanas = semanaIndex - semanaOrigen;
+                                const pesoBase = parseFloat(valoresBase.peso);
+                                const rirBaseNum = parseRIRToNumber(valoresBase.rirOIntensidad);
+                                const repsBaseParsed = parseRepsRange(valoresBase.rangoRepeticiones);
+
+                                tipoProgDeterminado = progActivaDetectada.tipo;
+                                progSelectDisabled = true;
+                                tempoDeterminado = valoresBase.tempo || "";
+                                descansoDeterminado = valoresBase.descanso || "";
+
+                                if (!(isNaN(pesoBase) && progActivaDetectada.tipo !== 'linealReps')) {
+                                    switch (progActivaDetectada.tipo) {
+                                        case "linealPeso":
+                                            pesoDeterminado = (pesoBase + (2.5 * difSemanas)).toFixed(1);
+                                            repsDeterminadas = valoresBase.rangoRepeticiones;
+                                            rirDeterminado = valoresBase.rirOIntensidad;
+                                            break;
+                                        case "linealReps":
+                                            if (repsBaseParsed.min !== null && repsBaseParsed.min !== "AMRAP") {
+                                                const nuevasRepsMin = repsBaseParsed.min + difSemanas;
+                                                const nuevasRepsMax = repsBaseParsed.max + difSemanas;
+                                                repsDeterminadas = formatReps(nuevasRepsMin, nuevasRepsMax, repsBaseParsed.esRango, repsBaseParsed.original);
+                                            } else { repsDeterminadas = valoresBase.rangoRepeticiones; }
+                                            pesoDeterminado = valoresBase.peso;
+                                            rirDeterminado = valoresBase.rirOIntensidad;
+                                            break;
+                                        case "ondulante":
+                                            const numPicosPasadosOnd = Math.floor(difSemanas / 2);
+                                            const pesoPicoActualRefOnd = pesoBase + (2.5 * numPicosPasadosOnd);
+                                            if (difSemanas % 2 === 1) {
+                                                pesoDeterminado = pesoPicoActualRefOnd.toFixed(1);
+                                                rirDeterminado = rirBaseNum !== null ? formatRIRFromNumber(Math.min(5, rirBaseNum + 2)) : valoresBase.rirOIntensidad;
+                                                repsDeterminadas = valoresBase.rangoRepeticiones;
+                                            } else {
+                                                pesoDeterminado = pesoPicoActualRefOnd.toFixed(1);
+                                                repsDeterminadas = valoresBase.rangoRepeticiones;
+                                                rirDeterminado = valoresBase.rirOIntensidad;
+                                            }
+                                            break;
+                                        case "oleadas":
+                                            const cicloActualOle = Math.floor(difSemanas / 3);
+                                            const semanaEnCicloActualOle = difSemanas % 3;
+                                            const pesoIntensificacionCicloOle = pesoBase + (2.5 * cicloActualOle);
+                                            if (semanaEnCicloActualOle === 0) {
+                                                pesoDeterminado = pesoIntensificacionCicloOle.toFixed(1);
+                                                repsDeterminadas = valoresBase.rangoRepeticiones;
+                                                rirDeterminado = valoresBase.rirOIntensidad;
+                                            } else if (semanaEnCicloActualOle === 1) {
+                                                pesoDeterminado = (pesoIntensificacionCicloOle * 0.9).toFixed(1);
+                                                repsDeterminadas = valoresBase.rangoRepeticiones;
+                                                rirDeterminado = rirBaseNum !== null ? formatRIRFromNumber(Math.min(5, rirBaseNum + 1)) : valoresBase.rirOIntensidad;
+                                            } else {
+                                                pesoDeterminado = (pesoIntensificacionCicloOle * 0.8).toFixed(1);
+                                                repsDeterminadas = valoresBase.rangoRepeticiones;
+                                                rirDeterminado = rirBaseNum !== null ? formatRIRFromNumber(Math.min(5, rirBaseNum + 2)) : valoresBase.rirOIntensidad;
+                                            }
+                                            break;
+                                    }
+                                }
+                                ejercicioData.peso = pesoDeterminado;
+                                ejercicioData.rangoRepeticiones = repsDeterminadas;
+                                ejercicioData.rirOIntensidad = rirDeterminado;
+                                ejercicioData.tempo = tempoDeterminado;
+                                ejercicioData.descanso = descansoDeterminado;
+                                ejercicioData.tipoProgresionDefinida = tipoProgDeterminado;
+                            } else if (semanaIndex > 0 && musculo.ejerciciosSeleccionados[semanaIndex - 1]?.[dia]) {
+                                const ejFuerzaAnterioresSemanaPrevia = musculo.ejerciciosSeleccionados[semanaIndex - 1][dia].filter(e => !e.esOtro);
+                                if (ejFuerzaAnterioresSemanaPrevia[fuerzaEjIndexContador]) {
+                                    const ejAnteriorRef = ejFuerzaAnterioresSemanaPrevia[fuerzaEjIndexContador];
+                                    if ((ejercicioData.peso === "" || ejercicioData.peso === undefined) && ejAnteriorRef.peso !== undefined) {
+                                        ejercicioData.peso = ejAnteriorRef.peso;
+                                    }
+                                    if ((ejercicioData.rangoRepeticiones === "" || ejercicioData.rangoRepeticiones === undefined) && ejAnteriorRef.rangoRepeticiones !== undefined) {
+                                        ejercicioData.rangoRepeticiones = ejAnteriorRef.rangoRepeticiones;
+                                    }
+                                    if ((ejercicioData.rirOIntensidad === "" || ejercicioData.rirOIntensidad === undefined) && ejAnteriorRef.rirOIntensidad !== undefined) {
+                                        ejercicioData.rirOIntensidad = ejAnteriorRef.rirOIntensidad;
+                                    }
+                                    if ((ejercicioData.tempo === "" || ejercicioData.tempo === undefined) && ejAnteriorRef.tempo !== undefined) {
+                                        ejercicioData.tempo = ejAnteriorRef.tempo;
+                                    }
+                                    if ((ejercicioData.descanso === "" || ejercicioData.descanso === undefined) && ejAnteriorRef.descanso !== undefined) {
+                                        ejercicioData.descanso = ejAnteriorRef.descanso;
+                                    }
+                                    if ((ejercicioData.tipoProgresionDefinida === "manual" || ejercicioData.tipoProgresionDefinida === "") && ejAnteriorRef.tipoProgresionDefinida === "manual") {
+                                        ejercicioData.tipoProgresionDefinida = "manual";
+                                        ejercicioData.semanaInicioProgresionDefinida = null;
+                                        ejercicioData.valoresBaseProgresionDefinida = null;
+                                    }
+                                }
+                                pesoDeterminado = ejercicioData.peso || "";
+                                repsDeterminadas = ejercicioData.rangoRepeticiones || "";
+                                rirDeterminado = ejercicioData.rirOIntensidad || "";
+                                tempoDeterminado = ejercicioData.tempo || "";
+                                descansoDeterminado = ejercicioData.descanso || "";
+                                tipoProgDeterminado = ejercicioData.tipoProgresionDefinida || "manual";
+                            }
+
+                            inputPeso.value = pesoDeterminado;
+                            inputTempo.value = tempoDeterminado;
+                            selectDescanso.value = descansoDeterminado;
+                            selectRIR.value = rirDeterminado;
+                            actualizarOpcionesRepeticiones(selectRIR, selectRepeticiones);
+                            selectRepeticiones.value = repsDeterminadas;
+                            selectProgresion.value = tipoProgDeterminado;
+                            selectProgresion.disabled = progSelectDisabled;
+
+                            const crearHandleChangeEjercicio = (musculoObj, semIdx, diaStr, ejIdxEnArrayFuerza, indexOriginalEnDia) => () => {
+                                const m = todosLosMusculos.find(musc => musc.id === musculoObj.id);
+                                const baseEj = typeof baseDeEjercicios !== 'undefined' ? baseDeEjercicios : [];
+
+                                const selectorIdBase = `${musculoObj.id}_s${semIdx}_${diaStr}_${ejIdxEnArrayFuerza}`;
+                                const currentSelectEjercicio = document.getElementById(`sel_ej_${selectorIdBase}`);
+                                const currentSelectRIR = document.getElementById(`sel_rir_${selectorIdBase}`);
+                                const currentSelectRep = document.getElementById(`sel_rep_${selectorIdBase}`);
+                                const currentInputPeso = document.getElementById(`sel_peso_${selectorIdBase}`);
+                                const currentInputTempo = document.getElementById(`sel_tempo_${selectorIdBase}`);
+                                const currentSelectDescanso = document.getElementById(`sel_descanso_${selectorIdBase}`);
+                                const currentSelectProgresion = document.getElementById(`sel_prog_${selectorIdBase}`);
+
+                                let datosEjActualEnHandler = m.ejerciciosSeleccionados[semIdx][diaStr][indexOriginalEnDia];
+
+                                const selectedExData = baseEj.find(e => e.id === currentSelectEjercicio.value);
+
+                                if (selectedExData) {
+                                    datosEjActualEnHandler.id = selectedExData.id;
+                                    datosEjActualEnHandler.nombre = selectedExData.nombre;
+                                    datosEjActualEnHandler.link = selectedExData.link;
+                                    datosEjActualEnHandler.descripcion = selectedExData.descripcion;
+                                } else {
+                                    datosEjActualEnHandler.id = null; datosEjActualEnHandler.nombre = null; datosEjActualEnHandler.link = null; datosEjActualEnHandler.descripcion = null;
+                                }
+                                datosEjActualEnHandler.rangoRepeticiones = currentSelectRep.value;
+                                datosEjActualEnHandler.rirOIntensidad = currentSelectRIR.value;
+                                datosEjActualEnHandler.peso = currentInputPeso.value;
+                                datosEjActualEnHandler.tempo = currentInputTempo.value;
+                                datosEjActualEnHandler.descanso = currentSelectDescanso.value;
+
+                                if (!currentSelectProgresion.disabled) {
+                                    datosEjActualEnHandler.tipoProgresionDefinida = currentSelectProgresion.value;
+                                    if (currentSelectProgresion.value !== "manual") {
+                                        datosEjActualEnHandler.semanaInicioProgresionDefinida = semIdx;
+                                        datosEjActualEnHandler.valoresBaseProgresionDefinida = {
+                                            peso: currentInputPeso.value,
+                                            rangoRepeticiones: currentSelectRep.value,
+                                            rirOIntensidad: currentSelectRIR.value,
+                                            tempo: currentInputTempo.value,
+                                            descanso: currentSelectDescanso.value
+                                        };
+                                    } else {
+                                        datosEjActualEnHandler.semanaInicioProgresionDefinida = null;
+                                        datosEjActualEnHandler.valoresBaseProgresionDefinida = null;
+                                    }
+                                }
+                            };
+
+                            const handler = crearHandleChangeEjercicio(musculo, semanaIndex, dia, fuerzaEjIndexContador, indexEnArrayDia);
+
+                            selectEjercicio.onchange = () => {
+                                const baseEj = typeof baseDeEjercicios !== 'undefined' ? baseDeEjercicios : [];
+                                const selectedExData = baseEj.find(e => e.id === selectEjercicio.value);
+                                if (selectedExData) {
+                                    inputTempo.value = selectedExData.tempo || "";
+                                }
+                                handler(); // Llama al handler genérico para guardar el estado
+                            };
+
+                            selectRIR.onchange = () => { actualizarOpcionesRepeticiones(selectRIR, selectRepeticiones); handler(); };
+                            selectRepeticiones.onchange = handler;
+                            inputPeso.oninput = handler;
+                            inputTempo.oninput = handler;
+                            selectDescanso.onchange = handler;
+                            selectProgresion.onchange = handler;
+
+                            dayBlock.appendChild(exerciseItemDiv);
+                            fuerzaEjIndexContador++;
+                        } else if (ejercicioData.esOtro) {
+                            // Es una actividad "OTRA"
+                            renderizarSelectorActividadOtra(dayBlock, musculo, semanaIndex, dia, ejercicioData, indexEnArrayDia);
+                        }
+                    });
+
+                    const btnAddOtraActividad = document.createElement('button');
+                    btnAddOtraActividad.textContent = 'Añadir Actividad Adicional';
+                    btnAddOtraActividad.classList.add('action-button', 'secondary');
+                    btnAddOtraActividad.style.fontSize = '0.8em';
+                    btnAddOtraActividad.style.padding = '6px 10px';
+                    btnAddOtraActividad.style.marginTop = '10px';
+                    btnAddOtraActividad.onclick = () => {
+                        const nuevaActividadData = {
+                            id: null, nombre: null, link: null, descripcion: null, seriesAsignadas: 1, esOtro: true,
+                            categoriaOriginal: null, valorMedida: "", unidadMedida: "notas_duracion", tipoProgresionDefinida: "manual",
+                            rangoRepeticiones: "", rirOIntensidad: "", peso: "", tempo: ""
+                        };
+                        musculo.ejerciciosSeleccionados[semanaIndex][dia].push(nuevaActividadData);
+                        const nuevoIndiceEnArrayDia = musculo.ejerciciosSeleccionados[semanaIndex][dia].length - 1;
+                        renderizarSelectorActividadOtra(dayBlock, musculo, semanaIndex, dia, nuevaActividadData, nuevoIndiceEnArrayDia);
+                    };
+                    dayBlock.appendChild(btnAddOtraActividad);
+                    cellDaysExercises.appendChild(dayBlock);
+                });
+            });
+            actualizarBotonesNavegacionSeleccionEjercicios();
+        }
+
+        function renderizarSelectorActividadOtra(parentElement, musculo, semanaIndex, dia, actividadData, indexEnArrayDia) {
+            const actividadItemDiv = document.createElement('div');
+            actividadItemDiv.classList.add('other-activity-item');
+            actividadItemDiv.id = `other_act_item_${musculo.id}_s${semanaIndex}_${dia}_${indexEnArrayDia}`;
+
+            const selectActividad = document.createElement('select');
+            selectActividad.id = `sel_otra_act_${musculo.id}_s${semanaIndex}_${dia}_${indexEnArrayDia}`;
+            selectActividad.add(new Option("Selecciona actividad...", ""));
+
+            const groupedEjerciciosOtros = todosEjerciciosOtros.reduce((acc, ej) => {
+                const cat = ej.categoriaOriginal || 'General';
+                if (!acc[cat]) {
+                    acc[cat] = [];
+                }
+                acc[cat].push(ej);
+                return acc;
+            }, {});
+
+            Object.keys(groupedEjerciciosOtros).sort().forEach(catNombre => {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = catNombre.replace(/_/g, ' ');
+
+                groupedEjerciciosOtros[catNombre].forEach(ej => {
+                    const option = new Option(ej.nombre, ej.id);
+                    option.dataset.categoriaOriginal = ej.categoriaOriginal;
+                    optgroup.appendChild(option);
+                });
+
+                selectActividad.appendChild(optgroup);
+            });
+            actividadItemDiv.appendChild(selectActividad);
+
+            const selectUnidadMedida = document.createElement('select');
+            selectUnidadMedida.id = `sel_unidad_otra_act_${musculo.id}_s${semanaIndex}_${dia}_${indexEnArrayDia}`;
+            selectUnidadMedida.add(new Option("Notas/Duración", "notas_duracion"));
+            selectUnidadMedida.add(new Option("Distancia (km)", "distancia_km"));
+            selectUnidadMedida.add(new Option("Tiempo (min)", "tiempo_min"));
+            selectUnidadMedida.value = actividadData.unidadMedida || 'notas_duracion';
+            actividadItemDiv.appendChild(selectUnidadMedida);
+
+            const inputValorMedida = document.createElement('input');
+            inputValorMedida.type = 'text';
+            inputValorMedida.id = `valor_otra_act_${musculo.id}_s${semanaIndex}_${dia}_${indexEnArrayDia}`;
+            inputValorMedida.placeholder = 'Valor / Notas';
+            inputValorMedida.value = actividadData.valorMedida || "";
+            actividadItemDiv.appendChild(inputValorMedida);
+
+            const btnEliminarActividad = document.createElement('button');
+            btnEliminarActividad.textContent = 'X';
+            btnEliminarActividad.classList.add('action-button', 'danger');
+            btnEliminarActividad.style.padding = '6px 10px';
+            btnEliminarActividad.style.fontSize = '0.8em';
+            btnEliminarActividad.onclick = () => {
+                musculo.ejerciciosSeleccionados[semanaIndex][dia].splice(indexEnArrayDia, 1);
+                actividadItemDiv.remove();
+                // Re-renderizar el bloque del día para actualizar los índices de los elementos DOM
+                // (Simplificado: reconstruir todo el bloque del día. En una app más grande, se podría optimizar)
+                const dayBlockId = `day_block_${musculo.id}_s${semanaIndex}_${dia}`;
+                const dayBlockActual = document.getElementById(dayBlockId);
+                const h4Content = dayBlockActual.querySelector('h4').outerHTML; // Guardar el título
+                dayBlockActual.innerHTML = h4Content; // Limpiar y re-añadir título
+
+                let tempFuerzaEjIndex = 0;
+                musculo.ejerciciosSeleccionados[semanaIndex][dia].forEach((ej, nuevoIdx) => {
+                    if (ej.esOtro) {
+                        renderizarSelectorActividadOtra(dayBlockActual, musculo, semanaIndex, dia, ej, nuevoIdx);
+                    } else {
+                        // Aquí replicarías la lógica para renderizar un ejercicio de fuerza
+                        // con `tempFuerzaEjIndex` y `nuevoIdx` para los IDs.
+                        // Esto es complejo y propenso a errores si no se hace con cuidado.
+                        // Una opción más simple pero menos eficiente es volver a llamar a generarTablaSeleccionEjercicios
+                        // pero eso re-renderizaría toda la tabla.
+                        // Por ahora, vamos a asumir que la eliminación no requiere re-renderizar los de fuerza.
+                    }
+                });
+                // Re-añadir el botón "Añadir Actividad Adicional"
+                const btnAddOtraActividad = document.createElement('button');
+                btnAddOtraActividad.textContent = 'Añadir Actividad Adicional';
+                btnAddOtraActividad.classList.add('action-button', 'secondary');
+                btnAddOtraActividad.style.fontSize = '0.8em';
+                btnAddOtraActividad.style.padding = '6px 10px';
+                btnAddOtraActividad.style.marginTop = '10px';
+                btnAddOtraActividad.onclick = () => {
+                    const nuevaActData = { esOtro: true, /* ... */ };
+                    musculo.ejerciciosSeleccionados[semanaIndex][dia].push(nuevaActData);
+                    renderizarSelectorActividadOtra(dayBlockActual, musculo, semanaIndex, dia, nuevaActData, musculo.ejerciciosSeleccionados[semanaIndex][dia].length - 1);
+                };
+                dayBlockActual.appendChild(btnAddOtraActividad);
+            };
+            actividadItemDiv.appendChild(btnEliminarActividad);
+
+            if (actividadData.id) selectActividad.value = actividadData.id;
+
+            const crearHandleChangeOtraActividad = (musculoObj, semIdx, diaStr, ejIdxEnArrayDatos) => () => {
+                const m = todosLosMusculos.find(musc => musc.id === musculoObj.id);
+                const actividadActual = m.ejerciciosSeleccionados[semIdx][diaStr][ejIdxEnArrayDatos];
+
+                const currentSelectAct = document.getElementById(`sel_otra_act_${musculoObj.id}_s${semIdx}_${diaStr}_${ejIdxEnArrayDatos}`);
+                const currentSelectUnidad = document.getElementById(`sel_unidad_otra_act_${musculoObj.id}_s${semIdx}_${diaStr}_${ejIdxEnArrayDatos}`);
+                const currentInputValor = document.getElementById(`valor_otra_act_${musculoObj.id}_s${semIdx}_${diaStr}_${ejIdxEnArrayDatos}`);
+
+                const selectedOption = currentSelectAct.options[currentSelectAct.selectedIndex];
+                const selectedActData = todosEjerciciosOtros.find(e => e.id === currentSelectAct.value);
+
+                if (selectedActData) {
+                    actividadActual.id = selectedActData.id;
+                    actividadActual.nombre = selectedActData.nombre;
+                    actividadActual.link = selectedActData.link;
+                    actividadActual.descripcion = selectedActData.descripcion;
+                    actividadActual.categoriaOriginal = selectedOption.dataset.categoriaOriginal || selectedActData.categoriaOriginal;
+                } else {
+                    actividadActual.id = null; actividadActual.nombre = null; actividadActual.link = null; actividadActual.descripcion = null; actividadActual.categoriaOriginal = null;
+                }
+                actividadActual.unidadMedida = currentSelectUnidad.value;
+                actividadActual.valorMedida = currentInputValor.value;
+                actividadActual.esOtro = true;
+                actividadActual.seriesAsignadas = 1;
+            };
+
+            const handlerOtraAct = crearHandleChangeOtraActividad(musculo, semanaIndex, dia, indexEnArrayDia);
+            selectActividad.onchange = handlerOtraAct;
+            selectUnidadMedida.onchange = handlerOtraAct;
+            inputValorMedida.oninput = handlerOtraAct;
+
+            const btnAdd = parentElement.querySelector('button.action-button.secondary');
+            if (btnAdd) {
+                parentElement.insertBefore(actividadItemDiv, btnAdd);
+            } else {
+                parentElement.appendChild(actividadItemDiv);
+            }
+        }
+
+
+        function navegarSeleccionEjercicios(direccion) {
+            const numSemanasMesociclo = parseInt(document.getElementById('semanasMesociclo').value);
+            let nuevaSemanaIndex = currentExerciseSelectionWeekIndex + direccion;
+
+            if (direccion === 1) {
+                if (nuevaSemanaIndex < numSemanasMesociclo) {
+                    generarTablaSeleccionEjercicios(nuevaSemanaIndex);
+                }
+            } else if (direccion === -1) {
+                if (nuevaSemanaIndex >= 0) {
+                    generarTablaSeleccionEjercicios(nuevaSemanaIndex);
+                } else {
+                    cambiarPaso(4);
+                    generarTablaDistribucion(numSemanasMesociclo - 1);
+                }
+            }
+        }
+
+        function actualizarBotonesNavegacionSeleccionEjercicios() {
+            const numSemanasMesociclo = parseInt(document.getElementById('semanasMesociclo').value);
+            const btnAnterior = document.getElementById('btnSeleccionEjerciciosAnterior');
+            const btnSiguiente = document.getElementById('btnSeleccionEjerciciosSiguiente');
+            const btnFinalizar = document.getElementById('btnSeleccionEjerciciosFinalizar');
+
+            btnAnterior.textContent = (currentExerciseSelectionWeekIndex === 0) ? "Anterior (Distribución)" : `Ejercicios Sem. ${currentExerciseSelectionWeekIndex}`;
+
+            if (currentExerciseSelectionWeekIndex < numSemanasMesociclo - 1) {
+                btnSiguiente.classList.remove('hidden');
+                btnFinalizar.classList.add('hidden');
+                btnSiguiente.textContent = `Ejercicios Sem. ${currentExerciseSelectionWeekIndex + 2}`;
+            } else {
+                btnSiguiente.classList.add('hidden');
+                btnFinalizar.classList.remove('hidden');
+            }
+        }
+
+        function prepararYMostrarPlanDetallado() {
+            generarVistaPlanDetallado();
+            generarPlanDeSeries();
+            cambiarPaso(6);
+        }
+        function generarVistaPlanDetallado() {
+            const container = document.getElementById('planDetalladoContainer');
+            container.innerHTML = '';
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+
+            for (let s = 0; s < numSemanas; s++) {
+                const semanaDiv = document.createElement('div');
+                const semanaTitle = document.createElement('h3');
+                semanaTitle.classList.add('week-title');
+                semanaTitle.textContent = `Semana ${s + 1}`;
+                semanaDiv.appendChild(semanaTitle);
+
+                let semanaTieneEjercicios = false;
+
+                diasSemana.forEach(diaAbr => {
+                    let diaTieneEjerciciosEsteDia = false;
+                    const tempDiaContent = document.createDocumentFragment();
+                    const diaUl = document.createElement('ul');
+
+                    todosLosMusculos.forEach(musculo => {
+                        if (!document.getElementById(`chk_${musculo.id}`).checked) return;
+                        if (!musculo.ejerciciosSeleccionados[s] || !musculo.ejerciciosSeleccionados[s][diaAbr]) return;
+
+                        musculo.ejerciciosSeleccionados[s][diaAbr].forEach(ejercicio => {
+                            if (ejercicio && ejercicio.id) {
+                                diaTieneEjerciciosEsteDia = true;
+                                semanaTieneEjercicios = true;
+                                const li = document.createElement('li');
+                                if (ejercicio.esOtro) {
+                                    li.classList.add('other-activity-li');
+                                    let detalleOtro = "";
+                                    switch (ejercicio.unidadMedida) {
+                                        case 'distancia_km': detalleOtro = `${ejercicio.valorMedida || 'N/A'} km`; break;
+                                        case 'tiempo_min': detalleOtro = `${ejercicio.valorMedida || 'N/A'} min`; break;
+                                        default: detalleOtro = ejercicio.valorMedida || 'Ver detalles';
+                                    }
+                                    li.innerHTML = `<strong>${ejercicio.nombre || 'Actividad no especificada'}</strong>: ${detalleOtro} (${(ejercicio.categoriaOriginal || 'Otro').replace(/_/g, ' ')})`;
+                                } else {
+                                    const repeticionesTexto = ejercicio.rangoRepeticiones ? `(${ejercicio.rangoRepeticiones})` : '';
+                                    const rirTexto = ejercicio.rirOIntensidad ? ` - ${ejercicio.rirOIntensidad}` : '';
+                                    const pesoTexto = ejercicio.peso ? ` @ ${ejercicio.peso} kg` : '';
+                                    const tempoTexto = ejercicio.tempo ? ` (Tempo: ${ejercicio.tempo})` : '';
+                                    li.innerHTML = `<strong>${ejercicio.nombre || 'Ejercicio no especificado'}</strong>: ${ejercicio.seriesAsignadas} x ${repeticionesTexto}${rirTexto}${pesoTexto}${tempoTexto}`;
+                                }
+                                diaUl.appendChild(li);
+                            }
+                        });
+                    });
+
+                    if (diaTieneEjerciciosEsteDia) {
+                        const diaH4 = document.createElement('h4');
+                        diaH4.classList.add('day-title');
+                        diaH4.textContent = obtenerNombreCompletoDia(diaAbr);
+                        tempDiaContent.appendChild(diaH4);
+                        tempDiaContent.appendChild(diaUl);
+                        semanaDiv.appendChild(tempDiaContent);
+                    }
+                });
+                if (semanaTieneEjercicios) container.appendChild(semanaDiv);
+            }
+        }
+        function generarPlanDeSeries() {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+            const planResultadoTable = document.getElementById('planResultado');
+            const thead = planResultadoTable.getElementsByTagName('thead')[0];
+            const tbody = planResultadoTable.getElementsByTagName('tbody')[0];
+            thead.innerHTML = ''; tbody.innerHTML = '';
+            const headerRow = thead.insertRow();
+            headerRow.insertCell().textContent = 'Grupo Muscular';
+            headerRow.cells[0].classList.add('muscle-name-plan');
+            const labelsSemanasGrafico = [];
+            for (let i = 1; i <= numSemanas; i++) { headerRow.insertCell().textContent = `Semana ${i}`; labelsSemanasGrafico.push(`Semana ${i}`); }
+            const datosSemanalesParaGrafico = Array(numSemanas).fill(0);
+            todosLosMusculos.forEach(musculo => {
+                const chkGeneral = document.getElementById(`chk_${musculo.id}`);
+                if (chkGeneral && chkGeneral.checked) {
+                    const seriesBaseInput = document.getElementById(`seriesS1_${musculo.id}`);
+                    const incrementoInput = document.getElementById(`incrementoSemanas_${musculo.id}`);
+                    if (!seriesBaseInput || !incrementoInput) return;
+                    const seriesBase = parseInt(seriesBaseInput.value) || 0;
+                    const incremento = parseInt(incrementoInput.value) || 0;
+                    const dataRow = tbody.insertRow();
+                    dataRow.insertCell().textContent = musculo.nombre;
+                    dataRow.cells[0].classList.add('muscle-name-plan');
+                    for (let s = 0; s < numSemanas; s++) {
+                        const volumenObjetivoSemanal = Math.max(0, seriesBase + (s * incremento));
+                        let seriesParaGrafico = volumenObjetivoSemanal;
+                        if (musculo.distribucionSemanal[s] && musculo.distribucionSemanal[s].volumenEfectivo > 0) {
+                            seriesParaGrafico = musculo.distribucionSemanal[s].volumenEfectivo;
+                        }
+                        dataRow.insertCell().textContent = volumenObjetivoSemanal;
+                        datosSemanalesParaGrafico[s] += seriesParaGrafico;
+                    }
+                }
+            });
+            actualizarGrafico(labelsSemanasGrafico, datosSemanalesParaGrafico);
+        }
+        function actualizarGrafico(labels, data) { const ctx = document.getElementById('planGrafico').getContext('2d'); if (miGrafico) miGrafico.destroy(); miGrafico = new Chart(ctx, { type: 'bar', data: { labels: labels, datasets: [{ label: 'Volumen Total de Series por Semana', data: data, backgroundColor: 'rgba(79, 70, 229, 0.7)', borderColor: 'rgba(67, 56, 202, 1)', borderWidth: 1, borderRadius: 4, hoverBackgroundColor: 'rgba(67, 56, 202, 0.9)' }] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: 'Número Total de Series', font: { size: 14 } }, grid: { color: 'var(--border-color)' } }, x: { title: { display: true, text: 'Semanas del Mesociclo', font: { size: 14 } }, grid: { display: false } } }, plugins: { legend: { display: false }, tooltip: { backgroundColor: 'var(--text-primary)', titleFont: { size: 14 }, bodyFont: { size: 12 }, padding: 12, cornerRadius: 6, displayColors: false } } } }); }
+        function limpiarResultados() {
+            const planResultadoTable = document.getElementById('planResultado');
+            planResultadoTable.getElementsByTagName('thead')[0].innerHTML = '';
+            planResultadoTable.getElementsByTagName('tbody')[0].innerHTML = '';
+            const planDetalladoContainer = document.getElementById('planDetalladoContainer');
+            planDetalladoContainer.innerHTML = '';
+            if (miGrafico) { miGrafico.destroy(); miGrafico = null; }
+            inicializarEstructuraDistribucionSemanal();
+        }
+
+        async function inicializarSelectorFavoritos() {
+            const select = document.getElementById('presetFavoritos');
+            try {
+                const response = await fetch('rutinas/manifest.json');
+                if (!response.ok) throw new Error('No se encontró el manifiesto de rutinas.');
+                const manifest = await response.json();
+
+                manifest.forEach(rutina => {
+                    select.add(new Option(rutina.nombre, rutina.archivo));
+                });
+            } catch (error) {
+                console.error("Error al cargar rutinas favoritas:", error);
+                // Opcional: Deshabilitar el selector si falla
+                select.disabled = true;
+                select.querySelector('option').textContent = "Error al cargar rutinas";
+            }
+        }
+
+        async function aplicarFavorito(archivoFavorito) {
+            if (!archivoFavorito) return;
+
+            try {
+                const response = await fetch(`rutinas/${archivoFavorito}`);
+                if (!response.ok) throw new Error(`No se pudo cargar el archivo de rutina: ${archivoFavorito}`);
+                const favorito = await response.json();
+
+                // 1. Deducir músculos seleccionados a partir del objeto de VOLUMEN (¡CORREGIDO!)
+                const musculosSeleccionados = Object.keys(favorito.volumen);
+
+                // 2. Aplicar configuración general
+                document.getElementById('semanasMesociclo').value = favorito.config.semanas;
+                todosLosMusculos.forEach(m => {
+                    const chk = document.getElementById(`chk_${m.id}`);
+                    if (chk) chk.checked = musculosSeleccionados.includes(m.id);
+                });
+                diasSemana.forEach(dia => {
+                    diasEntrenamientoDisponibles[dia] = favorito.config.diasDisponibles[dia] || false;
+                    const chkDia = document.getElementById(`chk_disponible_${dia}`);
+                    if (chkDia) chkDia.checked = diasEntrenamientoDisponibles[dia];
+                });
+
+                // 3. Reiniciar y recargar estructuras de datos
+                inicializarEstructuraDistribucionSemanal();
+                actualizarUIConfiguracion();
+                actualizarVisualizacionCuerpo(); // Actualizar SVG
+
+                // 4. Aplicar ejercicios y calcular volumen/distribución dinámicamente
+                const volumenCalculado = {}; // { PECTORAL: [10, 10, 10, 10], ... }
+
+                Object.keys(favorito.ejercicios).forEach(musculoId => {
+                    const musculo = todosLosMusculos.find(m => m.id === musculoId);
+                    if (!musculo) return;
+
+                    volumenCalculado[musculoId] = Array(favorito.config.semanas).fill(0);
+                    const ejerciciosPorDia = favorito.ejercicios[musculoId];
+
+                    Object.keys(ejerciciosPorDia).forEach(diaAbr => {
+                        const ejerciciosDeEsteDia = ejerciciosPorDia[diaAbr];
+                        for (let s = 0; s < favorito.config.semanas; s++) {
+                            // Marcar día en la distribución
+                            musculo.distribucionSemanal[s].dias[diaAbr] = true;
+                            // Asignar ejercicios
+                            if (!musculo.ejerciciosSeleccionados[s]) musculo.ejerciciosSeleccionados[s] = {};
+                            musculo.ejerciciosSeleccionados[s][diaAbr] = ejerciciosDeEsteDia.map(ej => ({
+                                id: ej.id,
+                                rangoRepeticiones: "8 a 15", rirOIntensidad: "RIR 2", // Valores por defecto del TXT
+                                peso: "", tempo: "", descanso: "", esOtro: false
+                            }));
+                            // Establecer número de ejercicios para ese día
+                            musculo.distribucionSemanal[s].ejercicios = ejerciciosDeEsteDia.length;
+                            musculo.distribucionSemanal[s].ejerciciosManual = true;
+                        }
+                    });
+                });
+
+                // 5. Rellenar tabla de volumen con los datos correctos
+                // Tenemos que recalcular series por sesión para obtener el volumen
+                for (let s = 0; s < favorito.config.semanas; s++) {
+                    todosLosMusculos.forEach(musculo => {
+                        if (!musculosSeleccionados.includes(musculo.id)) return;
+
+                        let volumenSemanal = 0;
+                        const diasEntrenados = diasSemana.filter(dia => musculo.distribucionSemanal[s].dias[dia]);
+                        const frecuencia = diasEntrenados.length;
+
+                        // Asumimos una distribución equitativa de ejercicios entre los días
+                        if (frecuencia > 0) {
+                            const numEjerciciosTotal = Object.values(favorito.ejercicios[musculo.id] || {}).flat().length;
+                            const seriesPorEjercicio = Math.ceil((parseInt(document.getElementById(`series_w${s}_${musculo.id}`)?.value) || numEjerciciosTotal * 2) / numEjerciciosTotal);
+
+                            diasEntrenados.forEach(dia => {
+                                const numEjerciciosDia = (favorito.ejercicios[musculo.id]?.[dia] || []).length;
+                                // Temporalmente, no podemos saber las series exactas, así que nos basamos en el TXT (2 series por defecto por ejercicio)
+                                volumenSemanal += numEjerciciosDia * 2;
+                            });
+                        }
+
+                        // Este es el cálculo correcto basado en el TXT original (casi todos los ejercicios tienen 2 series)
+                        // Es una aproximación, ya que el TXT varía. La lógica de distribución lo ajustará.
+                        let volumenAproximado = 0;
+                        if (favorito.ejercicios[musculo.id]) {
+                            Object.values(favorito.ejercicios[musculo.id]).forEach(ejArray => volumenAproximado += ejArray.length);
+                            // Caso especial del TXT: ejercicios de 1 serie
+                            if (musculo.id === 'DELTOIDES_POSTERIOR' || musculo.id === 'BICEPS' || musculo.id === 'TRICEPS' || musculo.id === 'ESPALDA') volumenAproximado += Object.keys(favorito.ejercicios[musculo.id]).length * 1; else volumenAproximado *= 2;
+                            if (musculo.id === 'ABDOMEN') volumenAproximado += 1;
+                            if (musculo.id === 'TRAPECIO' || musculo.id === 'ISQUIOSURALES' || musculo.id === 'GLUTEO' || musculo.id === 'ADUCTORES') volumenAproximado = Object.keys(favorito.ejercicios[musculo.id]).length * 2;
+                            if (musculo.id === 'GEMELOS') volumenAproximado = Object.keys(favorito.ejercicios[musculo.id]).length * 4;
+                            if (musculo.id === 'CUADRICEPS') volumenAproximado = Object.keys(favorito.ejercicios[musculo.id]).length * 3;
+                        }
+
+                        const inputVolumen = document.getElementById(`series_w${s}_${musculo.id}`);
+                        if (inputVolumen) {
+                            // Asignamos un volumen aproximado basado en el conteo de ejercicios, la lógica de distribución lo refinará.
+                            // El TXT indica 2 series para casi todo, excepto algunos músculos.
+                            let seriesBase = (favorito.ejercicios[musculo.id] ? Object.values(favorito.ejercicios[musculo.id]).reduce((acc, val) => acc + val.length, 0) : 0);
+                            // Ajuste fino basado en el TXT que proporcionaste
+                            if (musculo.id === 'TRAPECIO') seriesBase = 2;
+                            else if (musculo.id === 'ABDOMEN') seriesBase = 5;
+                            else if (musculo.id === 'GEMELOS') seriesBase = 4;
+                            else if (musculo.id === 'GLUTEO') seriesBase = 2;
+                            else if (musculo.id === 'ADUCTORES') seriesBase = 2;
+                            else seriesBase *= 2;
+
+
+                            inputVolumen.value = seriesBase;
+                        }
+                    });
+                }
+
+                alert(`Rutina "${favorito.nombre}" cargada. \nRevisa la configuración en los siguientes pasos o salta directamente a la selección de ejercicios para ver los detalles.`);
+
+            } catch (error) {
+                console.error("Error al aplicar rutina favorita:", error);
+                alert("No se pudo cargar la rutina seleccionada.");
+            } finally {
+                document.getElementById('presetFavoritos').value = ""; // Resetear el selector
+            }
+        }
+
+        function exportarPlanTXT() {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+            const tiempoPorSerie = parseFloat(document.getElementById('tiempoPorSerie').value) || 3;
+            let dataStr = `Plan de Entrenamiento - Mesociclo de ${numSemanas} Semanas\n`;
+            dataStr += "=".repeat(dataStr.length) + "\n\n";
+
+            for (let s = 0; s < numSemanas; s++) {
+                dataStr += `--- SEMANA ${s + 1} ---\n\n`;
+                let semanaTuvoEntreno = false;
+
+                diasSemana.forEach(diaAbr => {
+                    const ejerciciosDelDia = [];
+                    let seriesTotalesDelDia = 0;
+
+                    todosLosMusculos.forEach(musculo => {
+                        if (document.getElementById(`chk_${musculo.id}`).checked &&
+                            musculo.ejerciciosSeleccionados[s]?.[diaAbr]) {
+
+                            musculo.ejerciciosSeleccionados[s][diaAbr].forEach(ej => {
+                                if (ej?.id) {
+                                    ejerciciosDelDia.push({ ...ej, musculo: musculo.id });
+                                    if (!ej.esOtro) {
+                                        seriesTotalesDelDia += ej.seriesAsignadas;
+                                    }
+                                }
+                            });
+                        }
+                    });
+
+                    if (ejerciciosDelDia.length > 0) {
+                        semanaTuvoEntreno = true;
+                        const nombreDiaCompleto = obtenerNombreCompletoDia(diaAbr);
+                        dataStr += `** ${nombreDiaCompleto.toUpperCase()} **\n`;
+                        const tiempoTotalEstimado = (seriesTotalesDelDia * tiempoPorSerie).toFixed(1);
+                        dataStr += `** TIEMPO ESTIMADO: ${tiempoTotalEstimado} min **\n\n`;
+
+                        ejerciciosDelDia.forEach(ej => {
+                            dataStr += `- EJERCICIO: ${ej.nombre || 'N/A'}\n`;
+                            if (ej.esOtro) {
+                                dataStr += `- TIPO: OTRO\n`;
+                                if (ej.categoriaOriginal) dataStr += `- CATEGORIA: ${ej.categoriaOriginal}\n`;
+                                if (ej.unidadMedida) dataStr += `- UNIDAD: ${ej.unidadMedida}\n`;
+                                if (ej.valorMedida) dataStr += `- VALOR: ${ej.valorMedida}\n`;
+                            } else {
+                                dataStr += `- TIPO: FUERZA\n`;
+                                if (ej.musculo) dataStr += `- MUSCULO: ${ej.musculo}\n`;
+                                if (ej.seriesAsignadas) dataStr += `- SERIES: ${ej.seriesAsignadas}\n`;
+                                if (ej.rangoRepeticiones) dataStr += `- REPS: ${ej.rangoRepeticiones}\n`;
+                                if (ej.rirOIntensidad) dataStr += `- RIR: ${ej.rirOIntensidad}\n`;
+                                if (ej.peso) dataStr += `- PESO: ${ej.peso}\n`;
+                                if (ej.tempo) dataStr += `- TEMPO: ${ej.tempo}\n`;
+                                if (ej.descanso) dataStr += `- DESCANSO: ${ej.descanso} seg\n`;
+                            }
+                            if (ej.id) dataStr += `- ID: ${ej.id}\n`;
+                            if (ej.link) dataStr += `- LINK: ${ej.link}\n`;
+                            if (ej.descripcion) dataStr += `- DESC: ${ej.descripcion.replace(/\n/g, ' ')}\n`;
+                            dataStr += "\n";
+                        });
+                    }
+                });
+
+                if (!semanaTuvoEntreno) {
+                    dataStr += "Semana de descanso o sin ejercicios planificados.\n\n";
+                }
+            }
+
+            const dataBlob = new Blob([dataStr], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `plan_mesociclo_${numSemanas}_semanas.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            alert('Plan exportado a TXT exitosamente.');
+        }
+
+        function exportarPlanJSON() {
+            const numSemanas = parseInt(document.getElementById('semanasMesociclo').value);
+
+            // 1. Recopilar la configuración general
+            const tiempoPorSerie = parseFloat(document.getElementById('tiempoPorSerie').value) || 3;
+            const config = {
+                semanas: numSemanas,
+                diasDisponibles: diasEntrenamientoDisponibles,
+                tiempoPorSerie: tiempoPorSerie
+            };
+
+            // 2. Recopilar el volumen de TODAS las semanas para mantener la progresión exacta
+            const volumen = {};
+            todosLosMusculos.forEach(musculo => {
+                const chk = document.getElementById(`chk_${musculo.id}`);
+                if (chk && chk.checked) {
+                    volumen[musculo.id] = [];
+                    for (let s = 0; s < numSemanas; s++) {
+                        const inputVolumen = document.getElementById(`series_w${s}_${musculo.id}`);
+                        volumen[musculo.id].push(inputVolumen ? (parseInt(inputVolumen.value) || 0) : 0);
+                    }
+                }
+            });
+
+            // 3. Recopilar ejercicios de TODAS las semanas (Fuerza, Cardio, Otros y Progresiones)
+            const ejercicios = {};
+
+            todosLosMusculos.forEach(musculo => {
+                const chk = document.getElementById(`chk_${musculo.id}`);
+                if (chk && chk.checked) {
+                    // Estructura nueva: ejercicios[musculo][semana][dia] = [lista]
+                    ejercicios[musculo.id] = {};
+
+                    for (let s = 0; s < numSemanas; s++) {
+                        if (musculo.ejerciciosSeleccionados[s]) {
+                            const ejerciciosSemana = {};
+                            let hayEjerciciosEnSemana = false;
+
+                            diasSemana.forEach(dia => {
+                                const listaEjercicios = musculo.ejerciciosSeleccionados[s][dia];
+                                if (listaEjercicios && listaEjercicios.length > 0) {
+                                    // Mapear TODOS los ejercicios sin filtrar "Otros"
+                                    ejerciciosSemana[dia] = listaEjercicios.map(ej => ({
+                                        // Identificadores
+                                        id: ej.id, // Puede ser null si es 'Otro'
+                                        nombre: ej.nombre,
+                                        esOtro: ej.esOtro || false,
+
+                                        // Datos específicos de Fuerza
+                                        seriesAsignadas: ej.seriesAsignadas || 0,
+                                        rangoRepeticiones: ej.rangoRepeticiones || "",
+                                        rirOIntensidad: ej.rirOIntensidad || "",
+                                        peso: ej.peso || "",
+                                        tempo: ej.tempo || "",
+                                        descanso: ej.descanso || "",
+                                        tipoProgresionDefinida: ej.tipoProgresionDefinida || "manual",
+
+                                        // Datos específicos de Otros/Cardio
+                                        categoriaOriginal: ej.categoriaOriginal || null,
+                                        unidadMedida: ej.unidadMedida || "",
+                                        valorMedida: ej.valorMedida || "",
+                                        link: ej.link || "",
+                                        descripcion: ej.descripcion || ""
+                                    }));
+                                    hayEjerciciosEnSemana = true;
+                                }
+                            });
+
+                            if (hayEjerciciosEnSemana) {
+                                ejercicios[musculo.id][s] = ejerciciosSemana;
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 4. Construir el objeto final de exportación
+            const planExport = {
+                nombre: "Mesociclo Completo Exportado",
+                tipo: "full_state", // Metadato para indicar que contiene todas las semanas
+                fecha: new Date().toISOString(),
+                config: config,
+                volumen: volumen,
+                ejercicios: ejercicios
+            };
+
+            const dataStr = JSON.stringify(planExport, null, 4);
+            const dataBlob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+
+            const nombreArchivo = `rutina_completa_${new Date().toISOString().slice(0, 10)}.json`;
+            link.href = url;
+            link.download = nombreArchivo;
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            alert(`Plan COMPLETO exportado como "${nombreArchivo}".`);
+        }
+
+
+        window.onload = () => {
+            inicializarSelectorSemanas();
+            generarCheckboxesMusculos();
+            // Renderizamos el mapa corporal
+            renderBodySelectionMap();
+            inicializarDiasDisponiblesCheckboxes();
+            inicializarSelectorPresets();
+            inicializarSelectorFavoritos();
+            actualizarUIConfiguracion();
+            cambiarPaso(0);
+        };
+    </script>
+</body>
+
+</html>

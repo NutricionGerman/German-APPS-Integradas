@@ -1,0 +1,47 @@
+/* css/calculator.css - Estilos Linear Style para la Calculadora */
+
+/* Animación de entrada de los discos */
+@keyframes slideInPlate { 
+    from { opacity: 0; transform: translateX(-5px); } 
+    to { opacity: 1; transform: translateX(0); } 
+}
+
+.plate {
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 3px; color: rgba(255,255,255,0.9); font-size: 10px; font-weight: 600;
+    border-right: 1px solid rgba(0,0,0,0.3); border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative; margin-right: 3px; box-shadow: 4px 0 10px rgba(0,0,0,0.5);
+    animation: slideInPlate 0.3s ease-out forwards;
+}
+
+/* Colores de discos (Sin 25kg) */
+.plate-20 { height: 100px; width: 24px; background: #3b82f6; } /* Azul */
+.plate-10 { height: 80px; width: 20px; background: #22c55e; } /* Verde */
+.plate-5  { height: 60px;  width: 16px; background: #e2e8f0; color: #1e293b; } /* Blanco */
+.plate-2_5 { height: 45px; width: 14px; background: #64748b; } /* Gris */
+.plate-1_25 { height: 35px; width: 12px; background: #475569; } /* Gris Oscuro */
+
+/* Inputs específicos de la calculadora */
+.linear-input-calc {
+    background-color: #191A1D; 
+    border: 1px solid rgba(255,255,255,0.08); 
+    color: white;
+    transition: all 0.2s ease;
+}
+.linear-input-calc:focus {
+    outline: none; 
+    border-color: #5E6AD2; 
+    box-shadow: 0 0 0 1px #5E6AD2;
+}
+
+/* Manga de la barra */
+.calc-bar-sleeve {
+    position: absolute; width: 100%; height: 16px; 
+    background: linear-gradient(to bottom, #94a3b8, #475569); 
+    top: 50%; transform: translateY(-50%); z-index: 0; border-radius: 0 4px 4px 0;
+}
+.calc-bar-collar {
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%); 
+    width: 12px; height: 40px; background: #64748b; z-index: 20; 
+    border-radius: 2px; shadow: lg; border-right: 1px solid rgba(0,0,0,0.3);
+}

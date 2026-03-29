@@ -1,0 +1,630 @@
+{
+    "nombre": "Mesociclo Completo Exportado",
+    "tipo": "full_state",
+    "fecha": "2026-01-12T18:30:12.147Z",
+    "config": {
+        "semanas": 4,
+        "diasDisponibles": {
+            "L": true,
+            "Ma": false,
+            "Mi": true,
+            "J": false,
+            "V": false,
+            "S": false,
+            "D": false
+        },
+        "tiempoPorSerie": 5
+    },
+    "volumen": {
+        "PECTORAL": [
+            12,
+            12,
+            12,
+            12
+        ],
+        "ESPALDA": [
+            12,
+            12,
+            12,
+            12
+        ]
+    },
+    "ejercicios": {
+        "PECTORAL": {
+            "0": {
+                "L": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Sentado (Convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "#SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo."
+                    },
+                    {
+                        "id": "pect_press_inc_manc",
+                        "nombre": "Press Inclinado con Mancuernas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3010",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-mancuernas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento)."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    }
+                ]
+            },
+            "1": {
+                "L": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Sentado (Convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "#SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo."
+                    },
+                    {
+                        "id": "pect_press_inc_manc",
+                        "nombre": "Press Inclinado con Mancuernas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3010",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-mancuernas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento)."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    }
+                ]
+            },
+            "2": {
+                "L": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Sentado (Convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "#SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo."
+                    },
+                    {
+                        "id": "pect_press_inc_manc",
+                        "nombre": "Press Inclinado con Mancuernas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3010",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-mancuernas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento)."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    }
+                ]
+            },
+            "3": {
+                "L": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Sentado (Convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "#SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo."
+                    },
+                    {
+                        "id": "pect_press_inc_manc",
+                        "nombre": "Press Inclinado con Mancuernas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3010",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-mancuernas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento)."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga."
+                    }
+                ]
+            }
+        },
+        "ESPALDA": {
+            "0": {
+                "L": [
+                    {
+                        "id": "esp_remo_polea_barra_ancha",
+                        "nombre": "Remo Sentado con Barra (Agarre Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-polea-barra-ancha.mp4",
+                        "descripcion": "#SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos."
+                    },
+                    {
+                        "id": "esp_remo_maq_prono_ancho",
+                        "nombre": "Remo en Máquina (Agarre Prono/Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-maquina-agarre-ancho.mp4",
+                        "descripcion": "#SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "esp_pullover_pola",
+                        "nombre": "Pull Over en Polea",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/pullover-en-polea.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Estático enfoca estiramiento."
+                    },
+                    {
+                        "id": "esp_remo_tbar_pecho",
+                        "nombre": "Remo T con Apoyo (Agarre Neutro)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-t-apoyo.mp4",
+                        "descripcion": "#SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal."
+                    }
+                ]
+            },
+            "1": {
+                "L": [
+                    {
+                        "id": "esp_remo_polea_barra_ancha",
+                        "nombre": "Remo Sentado con Barra (Agarre Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-polea-barra-ancha.mp4",
+                        "descripcion": "#SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos."
+                    },
+                    {
+                        "id": "esp_remo_maq_prono_ancho",
+                        "nombre": "Remo en Máquina (Agarre Prono/Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-maquina-agarre-ancho.mp4",
+                        "descripcion": "#SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "esp_pullover_pola",
+                        "nombre": "Pull Over en Polea",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/pullover-en-polea.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Estático enfoca estiramiento."
+                    },
+                    {
+                        "id": "esp_remo_tbar_pecho",
+                        "nombre": "Remo T con Apoyo (Agarre Neutro)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-t-apoyo.mp4",
+                        "descripcion": "#SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal."
+                    }
+                ]
+            },
+            "2": {
+                "L": [
+                    {
+                        "id": "esp_remo_polea_barra_ancha",
+                        "nombre": "Remo Sentado con Barra (Agarre Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-polea-barra-ancha.mp4",
+                        "descripcion": "#SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos."
+                    },
+                    {
+                        "id": "esp_remo_maq_prono_ancho",
+                        "nombre": "Remo en Máquina (Agarre Prono/Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-maquina-agarre-ancho.mp4",
+                        "descripcion": "#SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "esp_pullover_pola",
+                        "nombre": "Pull Over en Polea",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/pullover-en-polea.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Estático enfoca estiramiento."
+                    },
+                    {
+                        "id": "esp_remo_tbar_pecho",
+                        "nombre": "Remo T con Apoyo (Agarre Neutro)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-t-apoyo.mp4",
+                        "descripcion": "#SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal."
+                    }
+                ]
+            },
+            "3": {
+                "L": [
+                    {
+                        "id": "esp_remo_polea_barra_ancha",
+                        "nombre": "Remo Sentado con Barra (Agarre Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-polea-barra-ancha.mp4",
+                        "descripcion": "#SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos."
+                    },
+                    {
+                        "id": "esp_remo_maq_prono_ancho",
+                        "nombre": "Remo en Máquina (Agarre Prono/Ancho)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-maquina-agarre-ancho.mp4",
+                        "descripcion": "#SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides."
+                    }
+                ],
+                "Mi": [
+                    {
+                        "id": "esp_pullover_pola",
+                        "nombre": "Pull Over en Polea",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "3011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/pullover-en-polea.mp4",
+                        "descripcion": "#SETUP: RAPIDO. • Estático enfoca estiramiento."
+                    },
+                    {
+                        "id": "esp_remo_tbar_pecho",
+                        "nombre": "Remo T con Apoyo (Agarre Neutro)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 5",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/remo-t-apoyo.mp4",
+                        "descripcion": "#SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal."
+                    }
+                ]
+            }
+        }
+    }
+}

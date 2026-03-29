@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenamiento UI - Estilo Google AI Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           FONDO ESTILO GOOGLE AI STUDIO / LINEAR
+           ========================================= */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Roboto', sans-serif; /* Inter es muy usada en este estilo */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            
+            /* 1. Color base muy oscuro (casi negro) */
+            background-color: #0e1012; 
+            
+            /* 2. Creación de la cuadrícula con CSS Gradients */
+            background-image: 
+                /* Líneas verticales */
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                /* Líneas horizontales */
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            
+            /* 3. Tamaño de los cuadrados de la rejilla */
+            background-size: 40px 40px;
+            
+            /* 4. (Opcional) Un degradado radial para que los bordes sean más oscuros (vignette) */
+            background: 
+                radial-gradient(circle at center, transparent 0%, #0e1012 100%), /* Sombra en bordes */
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            
+            background-color: #0e1012; /* Fallback */
+            background-size: 100% 100%, 40px 40px, 40px 40px; /* Tamaño del radial y de la rejilla */
+        }
+
+        /* 
+           CONTENEDOR "MODAL"
+           Para que destaque sobre la rejilla, le damos un fondo sólido oscuro
+           y un borde sutil brillante.
+        */
+        .dashboard-container {
+            background-color: #16181d; /* Un poco más claro que el fondo para contraste */
+            width: 90%;
+            max-width: 900px;
+            border-radius: 16px; /* Bordes redondeados más sutiles estilo Linear */
+            padding: 25px;
+            
+            /* Borde sutil */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            
+            /* Sombra suave */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header (Botones y Cronómetro) */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05); /* Separador sutil */
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: #a1a1aa;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        
+        .btn-back:hover {
+            background-color: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); /* Indigo estilo moderno */
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            transition: transform 0.1s;
+        }
+        
+        .btn-finish:hover {
+            transform: scale(1.02);
+        }
+
+        .timer-container {
+            text-align: center;
+        }
+
+        .timer-main {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: 'Roboto Mono', monospace; 
+            letter-spacing: -1px;
+        }
+
+        .timer-sub {
+            color: #555;
+            font-size: 0.75rem;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Lista de Ejercicios */
+        .exercise-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .exercise-card {
+            background-color: #1c1f26; /* Fondo item */
+            padding: 16px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .exercise-card:hover {
+            background-color: #232730;
+            border-color: rgba(255,255,255,0.05);
+            transform: translateY(-1px);
+        }
+
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Icono de Letra - Estilo Minimal */
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1rem;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* Colores sutiles neón */
+        .icon-p { color: #fdba74; background-color: rgba(253, 186, 116, 0.1); } /* Naranja suave */
+        .icon-e { color: #60a5fa; background-color: rgba(96, 165, 250, 0.1); } /* Azul suave */
+        .icon-t { color: #c084fc; background-color: rgba(192, 132, 252, 0.1); } /* Violeta suave */
+        .icon-i { color: #4ade80; background-color: rgba(74, 222, 128, 0.1); } /* Verde suave */
+
+        .text-info h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e4e4e7;
+        }
+
+        .text-info span {
+            font-size: 0.75rem;
+            color: #71717a;
+        }
+
+        .card-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Círculo de progreso minimalista */
+        .progress-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .percent-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-right: 5px;
+        }
+        
+        .percent-text strong { font-size: 0.85rem; color: #d4d4d8; }
+        .percent-text small { font-size: 0.6rem; color: #52525b; font-weight: 600; }
+
+        .chevron {
+            color: #52525b;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 
+      El fondo de cuadrícula está aplicado al BODY.
+      El modal es este div "dashboard-container".
+    -->
+    <div class="dashboard-container">
+        
+        <!-- Header -->
+        <div class="header">
+            <button class="btn-back">← Volver</button>
+            
+            <div class="timer-container">
+                <div class="timer-main">00:10 <span style="color:#444; font-size:1.2rem; font-weight:400">/ 27:00:00</span></div>
+                <div class="timer-sub">0 / 0 SERIES</div>
+            </div>
+            
+            <button class="btn-finish">Finalizar</button>
+        </div>
+
+        <!-- Lista de Items -->
+        <div class="exercise-list">
+            
+            <!-- Pectoral -->
+            <div class="exercise-card">
+                <div class="card-left">
+                    <div class="icon-box icon-p">P</div>
+                    <div class="text-info">
+                        <h3>PECTORAL</h3>
+                        <span>3 ejercicios</span>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <div class="progress-circle" style="border-color: #3f3f46"></div>
+                    <div class="percent-text">
+                        <strong>0%</strong>
+                        <small>DONE</small>
+                    </div>
+                    <div class="chevron">▼</div>
+                </div>
+            </div>
+
+            <!-- Espalda -->
+            <div class="exercise-card">
+                <div class="card-left">
+                    <div class="icon-box icon-e">E</div>
+                    <div class="text-info">
+                        <h3>ESPALDA</h3>
+                        <span>2 ejercicios</span>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <div class="progress-circle"></div>
+                    <div class="percent-text">
+                        <strong>0%</strong>
+                        <small>DONE</small>
+                    </div>
+                    <div class="chevron">▼</div>
+                </div>
+            </div>
+
+            <!-- Trapecio -->
+            <div class="exercise-card">
+                <div class="card-left">
+                    <div class="icon-box icon-t">T</div>
+                    <div class="text-info">
+                        <h3>TRAPECIO</h3>
+                        <span>2 ejercicios</span>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <div class="progress-circle"></div>
+                    <div class="percent-text">
+                        <strong>0%</strong>
+                        <small>DONE</small>
+                    </div>
+                    <div class="chevron">▼</div>
+                </div>
+            </div>
+
+            <!-- Isquiosurales -->
+            <div class="exercise-card">
+                <div class="card-left">
+                    <div class="icon-box icon-i">I</div>
+                    <div class="text-info">
+                        <h3>ISQUIOSURALES</h3>
+                        <span>2 ejercicios</span>
+                    </div>
+                </div>
+                <div class="card-right">
+                    <div class="progress-circle"></div>
+                    <div class="percent-text">
+                        <strong>0%</strong>
+                        <small>DONE</small>
+                    </div>
+                    <div class="chevron">▼</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Planner - Semana 1</title>
+    <!-- Fuentes modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           FONDO GENERAL (GRID STYLE)
+           ========================================= */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            
+            /* Fondo base oscuro */
+            background-color: #0e1012; 
+            
+            /* Patrón de cuadrícula CSS */
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            
+            /* Viñeta para oscurecer bordes */
+            background: 
+                radial-gradient(circle at center, transparent 20%, #0e1012 100%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+             background-color: #0e1012;
+             background-size: 100% 100%, 40px 40px, 40px 40px;
+             overflow: hidden; /* Evitar scroll si la imagen de fondo es grande */
+        }
+
+        /* =========================================
+           NAVEGACIÓN SUPERIOR (SEMANA)
+           ========================================= */
+        .week-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            z-index: 10;
+        }
+
+        .week-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-arrow {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+
+        .nav-arrow:hover {
+            color: #fff;
+        }
+
+        /* =========================================
+           TARJETA PRINCIPAL (CARD)
+           ========================================= */
+        .workout-card {
+            background-color: #16181d;
+            width: 380px; /* Ancho similar al de la imagen */
+            max-width: 90%;
+            border-radius: 16px;
+            padding: 24px;
+            
+            /* Borde sutil estilo Linear */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Iconos y Meta Info (Tiempo / Series) */
+        .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #9ca3af; /* Gris medio */
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-icon {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Barra de Progreso */
+        .progress-section {
+            margin-top: 5px;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #27272a; /* Fondo oscuro de la barra */
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 2%; /* Simulación de inicio 0% visible */
+            background-color: #4f46e5; /* Color índigo/azul estilo moderno */
+            border-radius: 10px;
+        }
+
+        /* Etiquetas (Tags) */
+        .tags-container {
+            display: flex;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .tag {
+            background-color: transparent;
+            border: 1px solid #3f3f46;
+            color: #d4d4d8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            border-color: #71717a;
+            background-color: rgba(255,255,255,0.03);
+        }
+
+        .tag-plus {
+            background-color: #27272a;
+            border: 1px solid transparent;
+        }
+
+        /* =========================================
+           PAGINACIÓN (PUNTOS)
+           ========================================= */
+        .pagination {
+            display: flex;
+            gap: 8px;
+            margin-top: 25px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #3f3f46;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .dot.active {
+            background-color: #fff;
+            box-shadow: 0 0 8px rgba(255,255,255,0.5);
+        }
+
+        /* =========================================
+           IMAGEN DE FONDO (SILUETA)
+           ========================================= */
+        .bg-illustration {
+            position: absolute;
+            bottom: -50px; /* Ajustar posición */
+            z-index: 1;
+            opacity: 0.1; /* Muy sutil, como en la imagen */
+            pointer-events: none;
+            
+            /* Filtro para que se vea azulada/oscura si la imagen es de otro color */
+            filter: grayscale(100%) brightness(0.7);
+        }
+        
+        .bg-illustration img {
+            width: 300px;
+            height: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Superior -->
+    <div class="week-nav">
+        <button class="nav-arrow">‹</button>
+        <div class="week-title">Semana 1</div>
+        <button class="nav-arrow">›</button>
+    </div>
+
+    <!-- Tarjeta Principal -->
+    <div class="workout-card">
+        
+        <div class="card-header">
+            <h2>Lunes</h2>
+        </div>
+
+        <div class="meta-info">
+            <!-- Icono Reloj -->
+            <div class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                27 min
+            </div>
+            <!-- Icono Capas/Series -->
+            <div class="meta-item">
+                <svg class="meta-icon" viewBox="0 0 24 24">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+                9 Series
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-labels">
+                <span>Progreso</span>
+                <span>0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="tags-container">
+            <div class="tag">PECTORAL</div>
+            <div class="tag">ESPALDA</div>
+            <div class="tag">TRAPECIO</div>
+            <div class="tag tag-plus">+1</div>
+        </div>
+    </div>
+
+    <!-- Paginación -->
+    <div class="pagination">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- 
+      CONTENEDOR DE LA IMAGEN DE FONDO 
+      He puesto una imagen de placeholder de anatomía.
+      Reemplaza el 'src' con tu propia imagen de músculos.
+    -->
+    <div class="bg-illustration">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pectoralis_major.png/600px-Pectoralis_major.png" alt="Anatomía">
+    </div>
+
+</body>
+</html>

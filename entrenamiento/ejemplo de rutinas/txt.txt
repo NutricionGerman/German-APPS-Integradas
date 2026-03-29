@@ -1,0 +1,419 @@
+Plan de Entrenamiento - Mesociclo de 4 Semanas
+===============================================
+
+--- SEMANA 1 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Press de Pecho Sentado (Convergencia)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: pect_standing_cable_press2
+- LINK: videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4
+- DESC: #SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo.
+
+- EJERCICIO: Press Inclinado con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3010
+- DESCANSO: 240 seg
+- ID: pect_press_inc_manc
+- LINK: videos/press-inclinado-con-mancuernas.mp4
+- DESC: #SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento).
+
+- EJERCICIO: Remo Sentado con Barra (Agarre Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_polea_barra_ancha
+- LINK: videos/remo-polea-barra-ancha.mp4
+- DESC: #SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos.
+
+- EJERCICIO: Remo en Máquina (Agarre Prono/Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_maq_prono_ancho
+- LINK: videos/remo-maquina-agarre-ancho.mp4
+- DESC: #SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Pull Over en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3011
+- DESCANSO: 240 seg
+- ID: esp_pullover_pola
+- LINK: videos/pullover-en-polea.mp4
+- DESC: #SETUP: RAPIDO. • Estático enfoca estiramiento.
+
+- EJERCICIO: Remo T con Apoyo (Agarre Neutro)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_tbar_pecho
+- LINK: videos/remo-t-apoyo.mp4
+- DESC: #SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal.
+
+--- SEMANA 2 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Press de Pecho Sentado (Convergencia)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: pect_standing_cable_press2
+- LINK: videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4
+- DESC: #SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo.
+
+- EJERCICIO: Press Inclinado con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3010
+- DESCANSO: 240 seg
+- ID: pect_press_inc_manc
+- LINK: videos/press-inclinado-con-mancuernas.mp4
+- DESC: #SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento).
+
+- EJERCICIO: Remo Sentado con Barra (Agarre Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_polea_barra_ancha
+- LINK: videos/remo-polea-barra-ancha.mp4
+- DESC: #SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos.
+
+- EJERCICIO: Remo en Máquina (Agarre Prono/Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_maq_prono_ancho
+- LINK: videos/remo-maquina-agarre-ancho.mp4
+- DESC: #SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Pull Over en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3011
+- DESCANSO: 240 seg
+- ID: esp_pullover_pola
+- LINK: videos/pullover-en-polea.mp4
+- DESC: #SETUP: RAPIDO. • Estático enfoca estiramiento.
+
+- EJERCICIO: Remo T con Apoyo (Agarre Neutro)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_tbar_pecho
+- LINK: videos/remo-t-apoyo.mp4
+- DESC: #SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal.
+
+--- SEMANA 3 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Press de Pecho Sentado (Convergencia)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: pect_standing_cable_press2
+- LINK: videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4
+- DESC: #SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo.
+
+- EJERCICIO: Press Inclinado con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3010
+- DESCANSO: 240 seg
+- ID: pect_press_inc_manc
+- LINK: videos/press-inclinado-con-mancuernas.mp4
+- DESC: #SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento).
+
+- EJERCICIO: Remo Sentado con Barra (Agarre Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_polea_barra_ancha
+- LINK: videos/remo-polea-barra-ancha.mp4
+- DESC: #SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos.
+
+- EJERCICIO: Remo en Máquina (Agarre Prono/Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_maq_prono_ancho
+- LINK: videos/remo-maquina-agarre-ancho.mp4
+- DESC: #SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Pull Over en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3011
+- DESCANSO: 240 seg
+- ID: esp_pullover_pola
+- LINK: videos/pullover-en-polea.mp4
+- DESC: #SETUP: RAPIDO. • Estático enfoca estiramiento.
+
+- EJERCICIO: Remo T con Apoyo (Agarre Neutro)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_tbar_pecho
+- LINK: videos/remo-t-apoyo.mp4
+- DESC: #SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal.
+
+--- SEMANA 4 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Press de Pecho Sentado (Convergencia)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: pect_standing_cable_press2
+- LINK: videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4
+- DESC: #SETUP: LENTO. • Permite cruzar las manos para un acortamiento máximo.
+
+- EJERCICIO: Press Inclinado con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3010
+- DESCANSO: 240 seg
+- ID: pect_press_inc_manc
+- LINK: videos/press-inclinado-con-mancuernas.mp4
+- DESC: #SETUP: RAPIDO. • Permite bajar más que la barra (mayor estiramiento).
+
+- EJERCICIO: Remo Sentado con Barra (Agarre Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_polea_barra_ancha
+- LINK: videos/remo-polea-barra-ancha.mp4
+- DESC: #SETUP: RAPIDO (Cambiar agarre). • Usar barra larga o Mag-Grip ancho para abrir los codos.
+
+- EJERCICIO: Remo en Máquina (Agarre Prono/Ancho)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_maq_prono_ancho
+- LINK: videos/remo-maquina-agarre-ancho.mp4
+- DESC: #SETUP: INSTANTANEO. • El mejor para densidad. Codos a 45-90º atacan trapecios y romboides.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 60.0 min **
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Fondos en Paralelas
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3110
+- DESCANSO: 240 seg
+- ID: pect_fondos_paralelas
+- LINK: videos/fondos-en-paralelas.mp4
+- DESC: #SETUP: RAPIDO. • Máximo estiramiento de las fibras bajas bajo carga.
+
+- EJERCICIO: Pull Over en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 3011
+- DESCANSO: 240 seg
+- ID: esp_pullover_pola
+- LINK: videos/pullover-en-polea.mp4
+- DESC: #SETUP: RAPIDO. • Estático enfoca estiramiento.
+
+- EJERCICIO: Remo T con Apoyo (Agarre Neutro)
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 16 a 20
+- RIR: RIR 5
+- TEMPO: 2011
+- DESCANSO: 240 seg
+- ID: esp_remo_tbar_pecho
+- LINK: videos/remo-t-apoyo.mp4
+- DESC: #SETUP: MEDIO (Cargar discos). • Codos pegados = Amplitud y grosor del Dorsal.
+

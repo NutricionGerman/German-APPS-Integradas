@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Burn-up Style</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        body {
+            background-color: #0B0C0E;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            color: #F7F8F8;
+        }
+
+        /* --- CARD CONTAINER --- */
+        .chart-card {
+            width: 600px;
+            background: #141517;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+        }
+
+        /* --- HEADER & INDICADORES --- */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .cycle-title { font-size: 16px; font-weight: 600; }
+        .cycle-date { font-size: 12px; color: #8A8F98; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); }
+
+        /* Los indicadores tipo Linear (Scope, Started, Completed) adaptados */
+        .kpi-row {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-item { display: flex; flex-direction: column; gap: 4px; }
+        
+        .kpi-label {
+            font-size: 11px;
+            color: #8A8F98;
+            display: flex; align-items: center; gap: 6px;
+        }
+        
+        /* Cuadraditos de color al lado del label */
+        .legend-box { width: 8px; height: 8px; border-radius: 2px; }
+        .box-yellow { background: #F5D90A; }
+        .box-purple { background: #5E6AD2; }
+        .box-gray { background: #3F4046; }
+
+        .kpi-value { font-size: 14px; font-weight: 600; color: #F7F8F8; display: flex; align-items: center; gap: 6px; }
+        
+        /* El porcentaje de cambio (Delta) */
+        .delta { font-size: 11px; font-weight: 500; }
+        .delta.positive { color: #F5D90A; } /* Usando amarillo Linear */
+        .delta.neutral { color: #8A8F98; }
+
+        /* Icono triángulo pequeño */
+        .delta-icon { font-size: 8px; vertical-align: middle; }
+
+        /* --- CANVAS --- */
+        .canvas-wrapper {
+            position: relative;
+            height: 280px;
+            width: 100%;
+            /* Borde inferior sutil para el eje X */
+            border-bottom: 1px solid rgba(255,255,255,0.05); 
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="chart-card">
+        <!-- Título y Fechas -->
+        <div class="header-top">
+            <div class="cycle-title">Ciclo de Fuerza: Press Banca</div>
+            <div class="cycle-date">Jul 15 → Jul 28</div>
+        </div>
+
+        <!-- Indicadores KPI (Estilo Linear) -->
+        <div class="kpi-row">
+            <!-- KPI 1: 1RM Teórico (Amarillo) -->
+            <div class="kpi-item">
+                <div class="kpi-label"><div class="legend-box box-yellow"></div> 1RM Teórico</div>
+                <div class="kpi-value">
+                    105 kg 
+                    <span class="delta positive">▲ +5%</span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Peso Real (Violeta) -->
+            <div class="kpi-item">
+                <div class="kpi-label"><div class="legend-box box-purple"></div> Peso Levantado</div>
+                <div class="kpi-value">
+                    98 kg
+                    <span class="delta neutral">▲ 2 kg</span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Proyección (Gris) -->
+            <div class="kpi-item">
+                <div class="kpi-label"><div class="legend-box box-gray"></div> Meta Ciclo</div>
+                <div class="kpi-value">
+                    110 kg
+                    <span class="delta neutral">90% completado</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- El Gráfico -->
+        <div class="canvas-wrapper">
+            <canvas id="linearBurnupChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('linearBurnupChart').getContext('2d');
+
+        // Función para los gradientes suaves (Fade out)
+        function createGradient(ctx, colorHex) {
+            const gradient = ctx.createLinearGradient(0, 0, 0, 280);
+            gradient.addColorStop(0, colorHex + '33'); // 20% opacidad (Hex + 33)
+            gradient.addColorStop(1, colorHex + '00'); // 0% opacidad
+            return gradient;
+        }
+
+        // DATOS
+        const labels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6 (Proj)'];
+        
+        // 1. 1RM Teórico (La capacidad) - Curva Amarilla Sólida
+        const data1RM = [95, 98, 98, 102, 105, null]; // El último es null porque es futuro
+        
+        // 2. Peso Levantado (La realidad) - Curva Violeta Sólida
+        const dataPeso = [90, 92, 94, 95, 98, null];
+
+        // 3. Proyección (El camino ideal) - Línea Punteada
+        // Conectamos el último punto real con la meta futura
+        const dataProyeccion = [null, null, null, null, 98, 110];
+
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '1RM Teórico',
+                        data: data1RM,
+                        borderColor: '#F5D90A', // Amarillo
+                        backgroundColor: createGradient(ctx, '#F5D90A'),
+                        borderWidth: 2,
+                        tension: 0.4, // Curva suave
+                        pointRadius: 0, // Puntos ocultos
+                        pointHoverRadius: 4,
+                        fill: true
+                    },
+                    {
+                        label: 'Peso Real',
+                        data: dataPeso,
+                        borderColor: '#5E6AD2', // Violeta Linear
+                        backgroundColor: createGradient(ctx, '#5E6AD2'),
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 4,
+                        fill: true
+                    },
+                    {
+                        label: 'Proyección',
+                        data: dataProyeccion,
+                        borderColor: '#3F4046', // Gris para la proyección (o azul claro punteado)
+                        borderWidth: 2,
+                        borderDash: [6, 6], // ESTO HACE LA LÍNEA PUNTEADA
+                        tension: 0.4,
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: { display: false }, // Ocultamos leyenda default (usamos la nuestra HTML)
+                    tooltip: {
+                        backgroundColor: '#191A1D',
+                        titleColor: '#8A8F98',
+                        bodyColor: '#EDEDEF',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        displayColors: true,
+                        usePointStyle: true,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' kg';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#5F626C', font: { size: 11, family: 'Inter' } }
+                    },
+                    y: {
+                        position: 'right', // Linear a veces pone ejes a la derecha o los oculta
+                        grid: { 
+                            color: 'rgba(255,255,255,0.03)',
+                            drawBorder: false 
+                        },
+                        ticks: { color: '#5F626C', font: { size: 10 } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

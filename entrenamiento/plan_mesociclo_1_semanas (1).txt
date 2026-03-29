@@ -1,0 +1,140 @@
+Plan de Entrenamiento - Mesociclo de 1 Semanas
+===============================================
+
+--- SEMANA 1 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 15.0 min **
+
+- EJERCICIO: Dominadas con Lastre
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 1010
+- DESCANSO: 45 seg
+- ID: esp_dom_pronas
+- LINK: videos/dominadas-con-lastre.mp4
+- DESC: • Piensa en “juntar” tus codos por detrás de tu cuerpo. • Evita impulsos (kipping). • Extiende los codos por completo en cada repetición controlando la bajada.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 2
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+** MARTES **
+** TIEMPO ESTIMADO: 15.0 min **
+
+- EJERCICIO: Jalón al Pecho
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 15 seg
+- ID: esp_jalon_pecho_prono
+- LINK: videos/jalon-al-pecho.mp4
+- DESC: • Piensa en “juntar” tus codos por detrás de tu cuerpo, atrás y hacia adentro. • Evita impulsos. • No es necesario tocar el pecho, la barbilla es una buena referencia.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 2
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 24 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 15.0 min **
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 45 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Jalón al Pecho
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 2
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: esp_jalon_pecho_prono
+- LINK: videos/jalon-al-pecho.mp4
+- DESC: • Piensa en “juntar” tus codos por detrás de tu cuerpo, atrás y hacia adentro. • Evita impulsos. • No es necesario tocar el pecho, la barbilla es una buena referencia.
+
+** JUEVES **
+** TIEMPO ESTIMADO: 15.0 min **
+
+- EJERCICIO: Jalón al Pecho
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 20 seg
+- ID: esp_jalon_pecho_prono
+- LINK: videos/jalon-al-pecho.mp4
+- DESC: • Piensa en “juntar” tus codos por detrás de tu cuerpo, atrás y hacia adentro. • Evita impulsos. • No es necesario tocar el pecho, la barbilla es una buena referencia.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 2
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 20 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+** VIERNES **
+** TIEMPO ESTIMADO: 15.0 min **
+
+- EJERCICIO: Jalón al Pecho
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 3
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: esp_jalon_pecho_prono
+- LINK: videos/jalon-al-pecho.mp4
+- DESC: • Piensa en “juntar” tus codos por detrás de tu cuerpo, atrás y hacia adentro. • Evita impulsos. • No es necesario tocar el pecho, la barbilla es una buena referencia.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 2
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 40 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+

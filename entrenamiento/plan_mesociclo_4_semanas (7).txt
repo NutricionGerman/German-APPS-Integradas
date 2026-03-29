@@ -1,0 +1,2043 @@
+Plan de Entrenamiento - Mesociclo de 4 Semanas
+===============================================
+
+--- SEMANA 1 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 84.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3010
+- DESCANSO: 30 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Pec Deck (Aperturas en máquina)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: pect_pec_deck
+- LINK: videos/pec-deck-aperturas-en-maquina.mp4
+- DESC: • Mantén el pecho fuera en todo momento. • Flexiona los codos en el estiramiento. • Extiende los codos en la contracción final. • No cargues demasiado peso en este ejercicio.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Cruces de Polea Inversos
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dpost_reverse_cable_cross1
+- LINK: videos/cruces-de-polea-inversos.mp4
+- DESC: • Busca mantener alineados mano-codo-hombro. • Piensa en alejar tus manos en horizontal, no en tirar hacia atrás. • Mantén el codo semiflexionado y fijo.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl de Bíceps Sentado con Mancuernas y Apoyo
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: biceps_curl_manc_sent
+- LINK: videos/curl-de-biceps-sentado-con-mancuernas-y-apoyo.mp4
+- DESC: • Céntrate en la flexión del codo, llevando el antebrazo hacia el bíceps. • No te impulses con la espalda. • Evita balancear los hombros para subir la mancuerna.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Elevaciones de Piernas en Máquina
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2110
+- DESCANSO: 30 seg
+- ID: abdom_hanging_leg_raises
+- LINK: videos/elevaciones-de-piernas-en-maquina.mp4
+- DESC: • Controla la bajada, no dejes caer las piernas. • Evita balanceos. • Inicia el movimiento contrayendo el abdomen para elevar la pelvis.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Sentadilla en Multipower
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 5211
+- DESCANSO: 30 seg
+- ID: cuads_sent_multi
+- LINK: videos/sentadilla-en-multipower.mp4
+- DESC: • Lleva las rodillas lo más “hacia delante” posible. • Piensa en aplastar tus gemelos y tus isquiosurales para una flexión completa de rodilla. • Mantén el torso lo más vertical posible.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3001
+- DESCANSO: 30 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3211
+- DESCANSO: 30 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Hiperextensiones a 45º
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: isquios_hiperext_45_foco_isquios
+- LINK: videos/hiperextensiones-a-45.mp4
+- DESC: • Coloca la almohadilla por debajo de las caderas. • Mantén las puntas de los pies y rodillas rectas. • Realiza una ligera flexión de rodilla al final del recorrido.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 5301
+- DESCANSO: 30 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 5301
+- DESCANSO: 30 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 1012
+- DESCANSO: 30 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 1012
+- DESCANSO: 30 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 42.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3010
+- DESCANSO: 30 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Elevaciones Laterales Unilaterales en Polea Baja
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dlat_elev_lat_pol_baja_uni
+- LINK: videos/elevaciones-laterales-unilaterales-en-polea-baja.mp4
+- DESC: • Realiza el movimiento en el plano escapular (ligeramente hacia adelante). • El codo debe conducir el movimiento. • No balancees tu cuerpo, mantente estable.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3111
+- DESCANSO: 30 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+
+- EJERCICIO: Encogimientos para Trapecio
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 2011
+- DESCANSO: 30 seg
+- ID: trap_encog_manc_pie
+- LINK: videos/encogimientos-para-trapecio.mp4
+- DESC: • Realiza una abducción de unos 20-35º (separa un poco las mancuernas del cuerpo). • Céntrate en la rotación de la escápula. • Piensa en acercar el hombro a la oreja.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3011
+- DESCANSO: 30 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3001
+- DESCANSO: 30 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3211
+- DESCANSO: 30 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 5301
+- DESCANSO: 30 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 1012
+- DESCANSO: 30 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 2
+- TEMPO: 3110
+- DESCANSO: 30 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+--- SEMANA 2 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 84.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Pec Deck (Aperturas en máquina)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: pect_pec_deck
+- LINK: videos/pec-deck-aperturas-en-maquina.mp4
+- DESC: • Mantén el pecho fuera en todo momento. • Flexiona los codos en el estiramiento. • Extiende los codos en la contracción final. • No cargues demasiado peso en este ejercicio.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Cruces de Polea Inversos
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_reverse_cable_cross1
+- LINK: videos/cruces-de-polea-inversos.mp4
+- DESC: • Busca mantener alineados mano-codo-hombro. • Piensa en alejar tus manos en horizontal, no en tirar hacia atrás. • Mantén el codo semiflexionado y fijo.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl de Bíceps Sentado con Mancuernas y Apoyo
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_manc_sent
+- LINK: videos/curl-de-biceps-sentado-con-mancuernas-y-apoyo.mp4
+- DESC: • Céntrate en la flexión del codo, llevando el antebrazo hacia el bíceps. • No te impulses con la espalda. • Evita balancear los hombros para subir la mancuerna.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Elevaciones de Piernas en Máquina
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2110
+- DESCANSO: 60 seg
+- ID: abdom_hanging_leg_raises
+- LINK: videos/elevaciones-de-piernas-en-maquina.mp4
+- DESC: • Controla la bajada, no dejes caer las piernas. • Evita balanceos. • Inicia el movimiento contrayendo el abdomen para elevar la pelvis.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Sentadilla en Multipower
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5211
+- DESCANSO: 60 seg
+- ID: cuads_sent_multi
+- LINK: videos/sentadilla-en-multipower.mp4
+- DESC: • Lleva las rodillas lo más “hacia delante” posible. • Piensa en aplastar tus gemelos y tus isquiosurales para una flexión completa de rodilla. • Mantén el torso lo más vertical posible.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Hiperextensiones a 45º
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: isquios_hiperext_45_foco_isquios
+- LINK: videos/hiperextensiones-a-45.mp4
+- DESC: • Coloca la almohadilla por debajo de las caderas. • Mantén las puntas de los pies y rodillas rectas. • Realiza una ligera flexión de rodilla al final del recorrido.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 42.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Elevaciones Laterales Unilaterales en Polea Baja
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_baja_uni
+- LINK: videos/elevaciones-laterales-unilaterales-en-polea-baja.mp4
+- DESC: • Realiza el movimiento en el plano escapular (ligeramente hacia adelante). • El codo debe conducir el movimiento. • No balancees tu cuerpo, mantente estable.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+
+- EJERCICIO: Encogimientos para Trapecio
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_encog_manc_pie
+- LINK: videos/encogimientos-para-trapecio.mp4
+- DESC: • Realiza una abducción de unos 20-35º (separa un poco las mancuernas del cuerpo). • Céntrate en la rotación de la escápula. • Piensa en acercar el hombro a la oreja.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+--- SEMANA 3 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 84.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Pec Deck (Aperturas en máquina)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: pect_pec_deck
+- LINK: videos/pec-deck-aperturas-en-maquina.mp4
+- DESC: • Mantén el pecho fuera en todo momento. • Flexiona los codos en el estiramiento. • Extiende los codos en la contracción final. • No cargues demasiado peso en este ejercicio.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Cruces de Polea Inversos
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_reverse_cable_cross1
+- LINK: videos/cruces-de-polea-inversos.mp4
+- DESC: • Busca mantener alineados mano-codo-hombro. • Piensa en alejar tus manos en horizontal, no en tirar hacia atrás. • Mantén el codo semiflexionado y fijo.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl de Bíceps Sentado con Mancuernas y Apoyo
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_manc_sent
+- LINK: videos/curl-de-biceps-sentado-con-mancuernas-y-apoyo.mp4
+- DESC: • Céntrate en la flexión del codo, llevando el antebrazo hacia el bíceps. • No te impulses con la espalda. • Evita balancear los hombros para subir la mancuerna.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Elevaciones de Piernas en Máquina
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2110
+- DESCANSO: 60 seg
+- ID: abdom_hanging_leg_raises
+- LINK: videos/elevaciones-de-piernas-en-maquina.mp4
+- DESC: • Controla la bajada, no dejes caer las piernas. • Evita balanceos. • Inicia el movimiento contrayendo el abdomen para elevar la pelvis.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Sentadilla en Multipower
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5211
+- DESCANSO: 60 seg
+- ID: cuads_sent_multi
+- LINK: videos/sentadilla-en-multipower.mp4
+- DESC: • Lleva las rodillas lo más “hacia delante” posible. • Piensa en aplastar tus gemelos y tus isquiosurales para una flexión completa de rodilla. • Mantén el torso lo más vertical posible.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Hiperextensiones a 45º
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: isquios_hiperext_45_foco_isquios
+- LINK: videos/hiperextensiones-a-45.mp4
+- DESC: • Coloca la almohadilla por debajo de las caderas. • Mantén las puntas de los pies y rodillas rectas. • Realiza una ligera flexión de rodilla al final del recorrido.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 42.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Elevaciones Laterales Unilaterales en Polea Baja
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_baja_uni
+- LINK: videos/elevaciones-laterales-unilaterales-en-polea-baja.mp4
+- DESC: • Realiza el movimiento en el plano escapular (ligeramente hacia adelante). • El codo debe conducir el movimiento. • No balancees tu cuerpo, mantente estable.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+
+- EJERCICIO: Encogimientos para Trapecio
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_encog_manc_pie
+- LINK: videos/encogimientos-para-trapecio.mp4
+- DESC: • Realiza una abducción de unos 20-35º (separa un poco las mancuernas del cuerpo). • Céntrate en la rotación de la escápula. • Piensa en acercar el hombro a la oreja.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+--- SEMANA 4 ---
+
+** LUNES **
+** TIEMPO ESTIMADO: 84.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Pec Deck (Aperturas en máquina)
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: pect_pec_deck
+- LINK: videos/pec-deck-aperturas-en-maquina.mp4
+- DESC: • Mantén el pecho fuera en todo momento. • Flexiona los codos en el estiramiento. • Extiende los codos en la contracción final. • No cargues demasiado peso en este ejercicio.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Elevaciones Laterales en Polea con Apoyo en Banco
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_pecho_apoyado
+- LINK: videos/elevaciones-laterales-en-polea-con-apoyo-en-banco.mp4
+- DESC: • Centra el movimiento en tus codos, no en las manos. • Mantén los brazos prácticamente estirados. • El apoyo en el banco elimina por completo cualquier impulso.
+
+- EJERCICIO: Cruces de Polea Inversos
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_reverse_cable_cross1
+- LINK: videos/cruces-de-polea-inversos.mp4
+- DESC: • Busca mantener alineados mano-codo-hombro. • Piensa en alejar tus manos en horizontal, no en tirar hacia atrás. • Mantén el codo semiflexionado y fijo.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl de Bíceps Sentado con Mancuernas y Apoyo
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_manc_sent
+- LINK: videos/curl-de-biceps-sentado-con-mancuernas-y-apoyo.mp4
+- DESC: • Céntrate en la flexión del codo, llevando el antebrazo hacia el bíceps. • No te impulses con la espalda. • Evita balancear los hombros para subir la mancuerna.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Elevaciones de Piernas en Máquina
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2110
+- DESCANSO: 60 seg
+- ID: abdom_hanging_leg_raises
+- LINK: videos/elevaciones-de-piernas-en-maquina.mp4
+- DESC: • Controla la bajada, no dejes caer las piernas. • Evita balanceos. • Inicia el movimiento contrayendo el abdomen para elevar la pelvis.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo Sentado en Polea
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_gironda
+- LINK: videos/remo-sentado-en-polea.mp4
+- DESC: • Piensa en llevar tus codos hacia la cadera. • No te impulses con el cuerpo hacia atrás. • Saca pecho durante todo el ejercicio y retrae las escápulas al final.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Remo con Mancuernas en Banco Inclinado
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_remo_manc_banco_inc
+- DESC: • Apoya el pecho en un banco inclinado para mayor estabilidad. • Piensa en llevar los codos hacia el techo, retrayendo las escápulas. • Aprieta fuerte en la parte alta del movimiento.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Sentadilla en Multipower
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5211
+- DESCANSO: 60 seg
+- ID: cuads_sent_multi
+- LINK: videos/sentadilla-en-multipower.mp4
+- DESC: • Lleva las rodillas lo más “hacia delante” posible. • Piensa en aplastar tus gemelos y tus isquiosurales para una flexión completa de rodilla. • Mantén el torso lo más vertical posible.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Hiperextensiones a 45º
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: isquios_hiperext_45_foco_isquios
+- LINK: videos/hiperextensiones-a-45.mp4
+- DESC: • Coloca la almohadilla por debajo de las caderas. • Mantén las puntas de los pies y rodillas rectas. • Realiza una ligera flexión de rodilla al final del recorrido.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+
+** MIÉRCOLES **
+** TIEMPO ESTIMADO: 42.0 min **
+
+- EJERCICIO: Press Inclinado en Multipower
+- TIPO: FUERZA
+- MUSCULO: PECTORAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3010
+- DESCANSO: 60 seg
+- ID: pect_press_inc_multi
+- LINK: videos/press-inclinado-en-multipower.mp4
+- DESC: • No hagas un excesivo arco lumbar, ni despegues el culo del asiento. • Sitúa una anchura del agarre que te permita alinear verticalmente muñeca y codo en la parte baja del movimiento. • Toca la barra con el pecho en cada repetición, eliminando el rebote.
+
+- EJERCICIO: Elevaciones Laterales Unilaterales en Polea Baja
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_LATERAL
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dlat_elev_lat_pol_baja_uni
+- LINK: videos/elevaciones-laterales-unilaterales-en-polea-baja.mp4
+- DESC: • Realiza el movimiento en el plano escapular (ligeramente hacia adelante). • El codo debe conducir el movimiento. • No balancees tu cuerpo, mantente estable.
+
+- EJERCICIO: Pec Deck Inverso
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_POSTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3111
+- DESCANSO: 60 seg
+- ID: dpost_contractora_inv
+- LINK: videos/pec-deck-inverso.mp4
+- DESC: • Saca la cadera hacia atrás y apoya bien los pies. • Piensa en separar tus manos y codos “a lo ancho”. • Evita que el codo apunte al suelo; mantenlos altos.
+
+- EJERCICIO: Curl Bayesian en Polea
+- TIPO: FUERZA
+- MUSCULO: BICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: biceps_curl_bayesian_uni_pie
+- LINK: videos/curl-bayesian-en-polea.mp4
+- DESC: • Mantén el hombro fijo y el brazo detrás del torso. • Busca alinear tu brazo con el cable. • Resiste la fase excéntrica y siente el estiramiento.
+
+- EJERCICIO: Crunch en Máquina de Flexión Abdominal
+- TIPO: FUERZA
+- MUSCULO: ABDOMEN
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: abdom_crunch_maq_sent
+- LINK: videos/crunch-en-maquina-de-flexion-abdominal.mp4
+- DESC: • Estira por completo el abdomen en la fase excéntrica y contrae fuertemente. • Céntrate en hacer fuerza con los codos/pecho hacia abajo. • Expulsa el aire al contraer.
+
+- EJERCICIO: Extensión Katana con Soga
+- TIPO: FUERZA
+- MUSCULO: TRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: triceps_ext_katana
+- LINK: videos/extension-katana-con-soga.mp4
+- DESC: • Sitúate lateral a la polea. Mantén una trayectoria ligeramente diagonal. • Evita movimientos con la muñeca, céntrate en extender el codo. • Fija el hombro y no lo muevas.
+
+- EJERCICIO: Remo en Máquina
+- TIPO: FUERZA
+- MUSCULO: ESPALDA
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: esp_remo_neutro_maq
+- LINK: videos/remo-en-maquina.mp4
+- DESC: • Piensa en llevar el codo a la cadera. • Evita impulsarte despegando el pecho del apoyo. • Mantén una contracción de 1 segundo al final del movimiento.
+
+- EJERCICIO: Encogimientos para Trapecio
+- TIPO: FUERZA
+- MUSCULO: TRAPECIO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 2011
+- DESCANSO: 60 seg
+- ID: trap_encog_manc_pie
+- LINK: videos/encogimientos-para-trapecio.mp4
+- DESC: • Realiza una abducción de unos 20-35º (separa un poco las mancuernas del cuerpo). • Céntrate en la rotación de la escápula. • Piensa en acercar el hombro a la oreja.
+
+- EJERCICIO: Press de Hombros con Mancuernas
+- TIPO: FUERZA
+- MUSCULO: DELTOIDES_ANTERIOR
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3011
+- DESCANSO: 60 seg
+- ID: dant_press_hombro_manc
+- LINK: videos/press-de-hombros-con-mancuernas.mp4
+- DESC: • Piensa en acercar el antebrazo a la línea vertical de tu hombro, verticalmente. También puede ayudarte pensar en acercar tu bíceps al lateral de tu cara. • Evita juntar y chocar las mancuernas en la parte superior. • Saca pecho durante el movimiento y clávate bien estable contra el banco.
+
+- EJERCICIO: Extensiones de Cuádriceps
+- TIPO: FUERZA
+- MUSCULO: CUADRICEPS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3001
+- DESCANSO: 60 seg
+- ID: cuads_leg_extensions
+- LINK: videos/extensiones-de-cuadriceps.mp4
+- DESC: • Aguanta la fase excéntrica (bajada) y contrae fuerte en la concéntrica. • Haz una ligera pausa en la máxima contracción. • Agárrate fuerte a las manetas para mayor estabilidad.
+
+- EJERCICIO: Curl Femoral Tumbado
+- TIPO: FUERZA
+- MUSCULO: ISQUIOSURALES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3211
+- DESCANSO: 60 seg
+- ID: isquios_leg_curl_tumb
+- LINK: videos/curl-femoral-tumbado.mp4
+- DESC: • No despegues la cadera del asiento. • Piensa en “doblar la rodilla” como si quisieras tocar tus isquios con tus gemelos. • Mantén los tobillos en flexión (dorsiflexión).
+
+- EJERCICIO: Elevaciones de Talón en Prensa
+- TIPO: FUERZA
+- MUSCULO: GEMELOS
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 5301
+- DESCANSO: 60 seg
+- ID: gemelos_gemelo_prensa
+- LINK: videos/elevaciones-de-talon-en-prensa.mp4
+- DESC: • Realiza un rango de movimiento lo más completo posible (estiramiento profundo). • Añade una ligera pausa en la máxima contracción y en el máximo estiramiento. • Realiza el movimiento lento y controlado.
+
+- EJERCICIO: Hip Thrust con Barra Libre
+- TIPO: FUERZA
+- MUSCULO: GLUTEO
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 1012
+- DESCANSO: 60 seg
+- ID: gluteo_hipthrust
+- LINK: videos/hip-thrust-con-barra-libre.mp4
+- DESC: • La mirada al frente (barbilla hacia el pecho). • Realiza retroversión pélvica y aprieta el glúteo en la parte superior. • El pie debe quedar debajo de la rodilla a 90º.
+
+- EJERCICIO: Aductores en Máquina
+- TIPO: FUERZA
+- MUSCULO: ADUCTORES
+- SERIES: 1
+- REPS: 8 a 15
+- RIR: RIR 0
+- TEMPO: 3110
+- DESCANSO: 60 seg
+- ID: aductores_aductor_maq_v1
+- LINK: videos/aductores-en-maquina.mp4
+- DESC: • Realiza un movimiento controlado, evita rebotes. • Agarra fuerte las manetas para mayor estabilidad. • Busca el máximo rango de movimiento posible sin dolor.
+

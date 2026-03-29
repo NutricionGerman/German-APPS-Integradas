@@ -1,0 +1,325 @@
+{
+    "nombre": "Mesociclo Completo Exportado",
+    "tipo": "full_state",
+    "fecha": "2026-01-12T17:10:35.104Z",
+    "config": {
+        "semanas": 4,
+        "diasDisponibles": {
+            "L": false,
+            "Ma": false,
+            "Mi": true,
+            "J": false,
+            "V": true,
+            "S": false,
+            "D": false
+        }
+    },
+    "volumen": {
+        "PECTORAL": [
+            12,
+            12,
+            12,
+            12
+        ]
+    },
+    "ejercicios": {
+        "PECTORAL": {
+            "0": {
+                "Mi": [
+                    {
+                        "id": "pect_press_inc_maq_sent",
+                        "nombre": "Press Inclinado con Poleas (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-poleas-con-convergencia.mp4",
+                        "descripcion": "• Adelanta el glúteo respecto al asiento para mejor alineación del movimiento. • Piensa en la convergencia al empujar, juntando los agarres. • Evita perder tensión en cada repetición, no choques con los soportes."
+                    },
+                    {
+                        "id": "pect_cruces_pol_sent",
+                        "nombre": "Cruces de Polea Sentado",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3111",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/cruces-de-polea-sentado.mp4",
+                        "descripcion": "• No te centres en “chocar” las manos, si no en apretar el pectoral. • Piensa en juntar los bíceps. • Mantén los codos semiflexionados y estables."
+                    }
+                ],
+                "V": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Plano Sentado en Polea (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "• Saca pecho y busca llevar los codos atrás para un ROM completo. • Piensa en empujar hacia delante y en juntar los bíceps a tus pectorales (convergencia). • Este ejercicio es un híbrido entre un press y unos cruces."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas con Lastre",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas-con-lastre.mp4",
+                        "descripcion": "• Inclínate ligeramente hacia delante para mayor énfasis en pectoral. • Baja hasta que tus hombros estén ligeramente por debajo de tus codos. • Mantén las escápulas retraídas."
+                    }
+                ]
+            },
+            "1": {
+                "Mi": [
+                    {
+                        "id": "pect_press_inc_maq_sent",
+                        "nombre": "Press Inclinado con Poleas (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-poleas-con-convergencia.mp4",
+                        "descripcion": "• Adelanta el glúteo respecto al asiento para mejor alineación del movimiento. • Piensa en la convergencia al empujar, juntando los agarres. • Evita perder tensión en cada repetición, no choques con los soportes."
+                    },
+                    {
+                        "id": "pect_cruces_pol_sent",
+                        "nombre": "Cruces de Polea Sentado",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3111",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/cruces-de-polea-sentado.mp4",
+                        "descripcion": "• No te centres en “chocar” las manos, si no en apretar el pectoral. • Piensa en juntar los bíceps. • Mantén los codos semiflexionados y estables."
+                    }
+                ],
+                "V": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Plano Sentado en Polea (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "• Saca pecho y busca llevar los codos atrás para un ROM completo. • Piensa en empujar hacia delante y en juntar los bíceps a tus pectorales (convergencia). • Este ejercicio es un híbrido entre un press y unos cruces."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas con Lastre",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas-con-lastre.mp4",
+                        "descripcion": "• Inclínate ligeramente hacia delante para mayor énfasis en pectoral. • Baja hasta que tus hombros estén ligeramente por debajo de tus codos. • Mantén las escápulas retraídas."
+                    }
+                ]
+            },
+            "2": {
+                "Mi": [
+                    {
+                        "id": "pect_press_inc_maq_sent",
+                        "nombre": "Press Inclinado con Poleas (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-poleas-con-convergencia.mp4",
+                        "descripcion": "• Adelanta el glúteo respecto al asiento para mejor alineación del movimiento. • Piensa en la convergencia al empujar, juntando los agarres. • Evita perder tensión en cada repetición, no choques con los soportes."
+                    },
+                    {
+                        "id": "pect_cruces_pol_sent",
+                        "nombre": "Cruces de Polea Sentado",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3111",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/cruces-de-polea-sentado.mp4",
+                        "descripcion": "• No te centres en “chocar” las manos, si no en apretar el pectoral. • Piensa en juntar los bíceps. • Mantén los codos semiflexionados y estables."
+                    }
+                ],
+                "V": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Plano Sentado en Polea (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "• Saca pecho y busca llevar los codos atrás para un ROM completo. • Piensa en empujar hacia delante y en juntar los bíceps a tus pectorales (convergencia). • Este ejercicio es un híbrido entre un press y unos cruces."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas con Lastre",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas-con-lastre.mp4",
+                        "descripcion": "• Inclínate ligeramente hacia delante para mayor énfasis en pectoral. • Baja hasta que tus hombros estén ligeramente por debajo de tus codos. • Mantén las escápulas retraídas."
+                    }
+                ]
+            },
+            "3": {
+                "Mi": [
+                    {
+                        "id": "pect_press_inc_maq_sent",
+                        "nombre": "Press Inclinado con Poleas (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-inclinado-con-poleas-con-convergencia.mp4",
+                        "descripcion": "• Adelanta el glúteo respecto al asiento para mejor alineación del movimiento. • Piensa en la convergencia al empujar, juntando los agarres. • Evita perder tensión en cada repetición, no choques con los soportes."
+                    },
+                    {
+                        "id": "pect_cruces_pol_sent",
+                        "nombre": "Cruces de Polea Sentado",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3111",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/cruces-de-polea-sentado.mp4",
+                        "descripcion": "• No te centres en “chocar” las manos, si no en apretar el pectoral. • Piensa en juntar los bíceps. • Mantén los codos semiflexionados y estables."
+                    }
+                ],
+                "V": [
+                    {
+                        "id": "pect_standing_cable_press2",
+                        "nombre": "Press de Pecho Plano Sentado en Polea (con convergencia)",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "2011",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/press-de-pecho-plano-sentado-en-polea-con-convergencia.mp4",
+                        "descripcion": "• Saca pecho y busca llevar los codos atrás para un ROM completo. • Piensa en empujar hacia delante y en juntar los bíceps a tus pectorales (convergencia). • Este ejercicio es un híbrido entre un press y unos cruces."
+                    },
+                    {
+                        "id": "pect_fondos_paralelas",
+                        "nombre": "Fondos en Paralelas con Lastre",
+                        "esOtro": false,
+                        "seriesAsignadas": 3,
+                        "rangoRepeticiones": "16 a 20",
+                        "rirOIntensidad": "RIR 3",
+                        "peso": "",
+                        "tempo": "3110",
+                        "descanso": "240",
+                        "tipoProgresionDefinida": "manual",
+                        "categoriaOriginal": null,
+                        "unidadMedida": "notas_duracion",
+                        "valorMedida": "",
+                        "link": "videos/fondos-en-paralelas-con-lastre.mp4",
+                        "descripcion": "• Inclínate ligeramente hacia delante para mayor énfasis en pectoral. • Baja hasta que tus hombros estén ligeramente por debajo de tus codos. • Mantén las escápulas retraídas."
+                    }
+                ]
+            }
+        }
+    }
+}

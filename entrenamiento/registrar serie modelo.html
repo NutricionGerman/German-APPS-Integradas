@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Serie - Estilo Linear (Menta)</title>
+    
+    <!-- Fuente Inter (Esencial para el diseño Linear) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de Tema Personalizado -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        linear: {
+                            bg: '#141416',       // Fondo del Modal
+                            card: '#1A1A1E',     // Fondo de Inputs
+                            border: '#FFFFFF14', // Borde sutil (aprox 8%)
+                            purple: '#5E6AD2',   // Color Principal
+                            purpleHover: '#4e5ac0',
+                            textMain: '#EDEDED',
+                            textMuted: '#8A8F98'
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(94, 106, 210, 0.15)',
+                        'modal': '0 20px 40px -10px rgba(0,0,0,0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Eliminar flechas en inputs numéricos */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="bg-black flex items-center justify-center min-h-screen p-4">
+
+    <!-- Wrapper relativo para el botón de cierre -->
+    <div class="relative w-full max-w-[380px]">
+
+        <!-- Botón Cerrar (X) -->
+        <button class="absolute -top-3 -right-3 z-10 bg-[#2C2C30] text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-full p-1.5 shadow-lg transition-all duration-200 hover:scale-105">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <!-- Modal Principal -->
+        <div class="bg-linear-bg border border-linear-border rounded-2xl shadow-modal p-6 relative overflow-hidden">
+            
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-linear-textMain tracking-tight">Registrar Serie</h2>
+                
+                <!-- Badge Tempo -->
+                <button class="flex items-center gap-1.5 bg-linear-purple/10 text-[#8B95EE] border border-linear-purple/20 px-3 py-1 rounded-full text-xs font-semibold hover:bg-linear-purple/20 transition-colors cursor-default">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Tempo
+                </button>
+            </div>
+
+            <!-- Formulario -->
+            <div class="space-y-5">
+
+                <!-- Input: Peso -->
+                <div class="group">
+                    <label class="block text-xs font-medium text-linear-textMuted mb-2 ml-1">Peso (kg):</label>
+                    <input type="number" value="24" 
+                        class="w-full bg-linear-card text-white border border-linear-border rounded-lg px-4 py-3 text-lg font-medium focus:outline-none focus:border-linear-purple focus:ring-1 focus:ring-linear-purple transition-all placeholder-gray-600 shadow-sm">
+                </div>
+
+                <!-- Input: Repeticiones (Con Meta Menta Integrada) -->
+                <div class="group">
+                    <label class="block text-xs font-medium text-linear-textMuted mb-2 ml-1">Repeticiones:</label>
+                    <div class="relative">
+                        <!-- Padding derecho (pr-24) extra para que el texto no choque con el badge -->
+                        <input type="number" value="12" 
+                            class="w-full bg-linear-card text-white border border-linear-border rounded-lg pl-4 pr-24 py-3 text-lg font-medium focus:outline-none focus:border-linear-purple focus:ring-1 focus:ring-linear-purple transition-all placeholder-gray-600 shadow-sm">
+                        
+                        <!-- Badge Integrado (Menta / Target) -->
+                        <div class="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+                            <span class="text-[10px] font-medium px-2 py-1 rounded border bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-[0_0_10px_rgba(52,211,153,0.05)] tracking-wide">
+                                Meta 8-15
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input: RIR Real -->
+                <div class="group">
+                    <label class="block text-xs font-medium text-linear-textMuted mb-2 ml-1">RIR Real:</label>
+                    <input type="number" value="2" 
+                        class="w-full bg-linear-card text-white border border-linear-border rounded-lg px-4 py-3 text-lg font-medium focus:outline-none focus:border-linear-purple focus:ring-1 focus:ring-linear-purple transition-all placeholder-gray-600 shadow-sm">
+                </div>
+
+                <!-- Sugerencias RIR -->
+                <div class="pt-1">
+                    <p class="text-xs font-medium text-linear-textMuted mb-2 ml-1">Sugerencias rápidas:</p>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button class="bg-[#222225] border border-white/5 hover:bg-[#2A2A2E] hover:border-white/10 text-gray-400 hover:text-white rounded-md py-2 text-sm font-medium transition-all">RIR 0</button>
+                        <button class="bg-[#222225] border border-white/5 hover:bg-[#2A2A2E] hover:border-white/10 text-gray-400 hover:text-white rounded-md py-2 text-sm font-medium transition-all">RIR 1</button>
+                        
+                        <!-- Estado Activo (Simulado) -->
+                        <button class="bg-linear-purple/10 border border-linear-purple text-[#8B95EE] rounded-md py-2 text-sm font-medium shadow-[0_0_15px_rgba(94,106,210,0.25)] transition-all relative z-10">RIR 2</button>
+                        
+                        <button class="bg-[#222225] border border-white/5 hover:bg-[#2A2A2E] hover:border-white/10 text-gray-400 hover:text-white rounded-md py-2 text-sm font-medium transition-all">RIR 3</button>
+                    </div>
+                </div>
+
+                <!-- Footer / Acciones -->
+                <div class="flex gap-3 mt-8 pt-2 border-t border-white/5">
+                    <button class="flex-1 px-4 py-2.5 rounded-lg text-sm font-medium text-gray-500 hover:text-white hover:bg-white/5 transition-colors">
+                        Saltar
+                    </button>
+                    <!-- Botón Guardar -->
+                    <button class="flex-[2] bg-linear-purple hover:bg-linear-purpleHover text-white rounded-lg px-4 py-2.5 text-sm font-semibold shadow-lg shadow-linear-purple/20 transition-all transform active:scale-[0.98] flex justify-center items-center gap-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        Guardar
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

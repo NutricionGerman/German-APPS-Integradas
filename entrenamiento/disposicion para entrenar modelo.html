@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modal Estilo Linear</title>
+    <style>
+        /* Importamos la fuente Inter para ese look auténtico */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            /* Colores base estilo Linear */
+            --bg-body: #0f0f10;
+            --bg-modal: #18181b;
+            --border-modal: #2e2e32;
+            --text-primary: #ededef;
+            --text-secondary: #8a8f98;
+            --primary-btn: #5e6ad2;
+            --primary-btn-hover: #6e7be0;
+            
+            /* Variables dinámicas para el slider */
+            --slider-value: 50;
+            --dynamic-color: #eab308; /* Se actualizará con JS */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-image: radial-gradient(circle at top center, #222226 0%, #0f0f10 100%);
+        }
+
+        /* Overlay con efecto blur */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+
+        /* Contenedor del Modal */
+        .modal {
+            background-color: var(--bg-modal);
+            width: 440px;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border-modal);
+            box-shadow: 
+                0 0 0 1px rgba(0,0,0,0.1),
+                0 20px 40px -10px rgba(0,0,0,0.5);
+            transform: scale(0.95);
+            animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+        }
+
+        /* Botón de cerrar (X) */
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: color 0.2s, background 0.2s;
+        }
+        .close-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Header */
+        .modal-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .modal-header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Cuerpo del slider */
+        .slider-container {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        /* El número grande */
+        .value-display {
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--dynamic-color);
+            transition: color 0.1s ease;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -2px;
+        }
+
+        /* Estilización del Input Range */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        /* Track (la barra) */
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            border-radius: 99px;
+            /* Truco CSS para el gradiente de relleno dinámico */
+            background: linear-gradient(90deg, var(--dynamic-color) var(--slider-percent), #2e2e32 var(--slider-percent));
+        }
+        
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--dynamic-color) var(--slider-percent), #2e2e32 var(--slider-percent));
+        }
+
+        /* Thumb (el círculo) */
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            -webkit-appearance: none;
+            margin-top: -7px; /* Centrar verticalmente */
+            transition: transform 0.1s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        input[type=range]::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        /* Etiqueta de estado (Agotado / Óptimo) */
+        .status-label {
+            margin-top: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: capitalize;
+        }
+
+        /* Botón Confirmar */
+        .btn-confirm {
+            width: 100%;
+            background-color: var(--primary-btn);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 4px 12px rgba(94, 106, 210, 0.3);
+        }
+
+        .btn-confirm:hover {
+            background-color: var(--primary-btn-hover);
+        }
+        .btn-confirm:active {
+            transform: scale(0.98);
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            to { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="modal-overlay">
+    <div class="modal">
+        <!-- Botón cerrar SVG -->
+        <button class="close-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="modal-header">
+            <h2>Disposición para Entrenar</h2>
+            <p>En una escala de 1 a 100, ¿qué tan recuperado te sientes hoy?</p>
+        </div>
+
+        <div class="slider-container">
+            <div class="value-display" id="valueDisplay">50</div>
+            
+            <input type="range" id="readinessSlider" min="1" max="100" value="50">
+            
+            <div class="status-label" id="statusLabel">Buena Energía</div>
+        </div>
+
+        <button class="btn-confirm">Confirmar</button>
+    </div>
+</div>
+
+<script>
+    const slider = document.getElementById('readinessSlider');
+    const display = document.getElementById('valueDisplay');
+    const label = document.getElementById('statusLabel');
+    const root = document.documentElement;
+
+    // Función para obtener color dinámico basado en valor (Rojo -> Verde)
+    function getColor(value) {
+        // Linear usa colores un poco más "lavados" o neón pero no saturación pura.
+        // HSL: 0 es rojo, 120 es verde.
+        // Mapeamos 0-100 a 0-120 de Hue.
+        const hue = (value / 100) * 120; 
+        return `hsl(${hue}, 85%, 55%)`;
+    }
+
+    // Función para obtener el texto
+    function getLabel(value) {
+        if (value <= 30) return "Agotado";
+        if (value > 30 && value < 80) return "Buena Energía";
+        return "Óptimo";
+    }
+
+    function updateUI() {
+        const val = slider.value;
+        
+        // Actualizar número
+        display.textContent = val;
+        
+        // Calcular nuevo color
+        const newColor = getColor(val);
+        
+        // Actualizar variables CSS para que el gradiente de la barra y el texto cambien
+        root.style.setProperty('--dynamic-color', newColor);
+        root.style.setProperty('--slider-percent', val + '%');
+        
+        // Actualizar texto etiqueta
+        label.textContent = getLabel(val);
+        
+        // Cambiar ligeramente el color de la etiqueta para que combine
+        label.style.color = val > 90 ? newColor : 'var(--text-secondary)';
+    }
+
+    // Listeners
+    slider.addEventListener('input', updateUI);
+
+    // Inicializar
+    updateUI();
+
+    // Pequeña animación extra al hacer click en confirmar
+    document.querySelector('.btn-confirm').addEventListener('click', () => {
+        alert(`Registrado: ${slider.value} - ${getLabel(slider.value)}`);
+    });
+</script>
+
+</body>
+</html>

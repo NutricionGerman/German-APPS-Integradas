@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear App Style Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        /* VARIABLES DEL SISTEMA LINEAR */
+        :root {
+            --bg-body: #0B0C0E;        /* El negro "Linear" característico */
+            --bg-card: #141517;        /* Superficie de tarjetas */
+            --bg-card-hover: #191A1D;
+            --border: rgba(255, 255, 255, 0.08); /* Borde casi invisible */
+            --border-highlight: rgba(255, 255, 255, 0.15);
+            
+            --text-main: #F7F8F8;      /* Blanco roto */
+            --text-muted: #8A8F98;     /* El gris perfecto de Linear */
+            --text-dark: #5F626C;
+            
+            --accent: #5E6AD2;         /* Linear Purple */
+            --accent-glow: rgba(94, 106, 210, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            font-size: 14px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SIDEBAR (Minimalista) --- */
+        .sidebar {
+            width: 250px;
+            background: var(--bg-body); /* Se funde con el fondo */
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Perfil de Usuario */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            margin-bottom: 24px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .user-profile:hover { background: rgba(255,255,255,0.03); }
+        
+        .avatar {
+            width: 24px; height: 24px;
+            background: linear-gradient(135deg, #a78bfa, var(--accent));
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 10px; font-weight: 700; color: white;
+        }
+        .username { font-weight: 500; font-size: 13px; }
+        .role { color: var(--text-muted); font-size: 11px; }
+
+        /* Navegación */
+        .nav-section { margin-bottom: 24px; }
+        .nav-label {
+            font-size: 11px; color: var(--text-dark); 
+            font-weight: 600; text-transform: uppercase; 
+            padding-left: 12px; margin-bottom: 8px;
+        }
+
+        .nav-list { list-style: none; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 6px 12px;
+            color: var(--text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 2px;
+        }
+
+        .nav-item:hover {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Estado Activo: Muy sutil */
+        .nav-item.active {
+            color: var(--text-main);
+            background: rgba(255,255,255,0.06);
+            font-weight: 500;
+        }
+        
+        .nav-icon { width: 16px; height: 16px; opacity: 0.7; }
+
+        /* Footer Sidebar */
+        .sidebar-footer { border-top: 1px solid var(--border); padding-top: 16px; }
+        
+        /* Widget de Progreso Minimalista */
+        .status-widget { margin-bottom: 16px; padding: 0 4px; }
+        .status-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .status-title { font-size: 12px; color: var(--text-muted); }
+        .status-val { font-size: 12px; font-weight: 600; color: var(--text-main); }
+        
+        .bar-bg { width: 100%; height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; }
+        .bar-fill { height: 100%; width: 41%; background: var(--accent); border-radius: 2px; }
+
+        /* Botones secundarios (Ghost Buttons) */
+        .btn-ghost {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .btn-ghost:hover {
+            border-color: var(--text-muted);
+            color: var(--text-main);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main {
+            flex: 1;
+            padding: 48px 60px; /* Mucho aire */
+            overflow-y: auto;
+        }
+
+        /* Header Título (Izquierda, limpio) */
+        .header { margin-bottom: 40px; }
+        .breadcrumb { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+        .breadcrumb span { color: var(--text-dark); margin: 0 6px; }
+        
+        .page-title { font-size: 32px; font-weight: 600; color: var(--text-main); letter-spacing: -0.02em; }
+
+        /* Controles (Filtros, Semana) */
+        .controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border); /* Línea divisoria sutil */
+        }
+
+        .view-title { font-size: 14px; font-weight: 500; color: var(--text-main); }
+
+        .week-selector {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.03);
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+        
+        .icon-btn { 
+            width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; 
+            color: var(--text-muted); cursor: pointer; border-radius: 4px; 
+        }
+        .icon-btn:hover { background: rgba(255,255,255,0.05); color: white; }
+        .current-week { font-size: 12px; font-weight: 500; padding: 0 8px; }
+
+
+        /* --- GRID --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- TARJETAS (ESTILO FINAL UNIFICADO) --- */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-highlight);
+            background: var(--bg-card-hover);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Luz superior en hover */
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            opacity: 0; transition: opacity 0.2s;
+        }
+        .card:hover::before { opacity: 1; }
+
+        .card-header { margin-bottom: 12px; }
+        .day { font-size: 18px; font-weight: 600; color: var(--text-main); }
+
+        .meta { display: flex; gap: 16px; margin-bottom: 20px; color: var(--text-muted); font-size: 13px; }
+        .meta-item { display: flex; align-items: center; gap: 6px; }
+        .icon-sm { width: 14px; height: 14px; opacity: 0.8; }
+
+        /* Barra Progreso Integrada */
+        .progress-block { margin-bottom: 16px; }
+        .progress-text { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; color: var(--text-muted); }
+        .track { width: 100%; height: 4px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .fill { height: 100%; background: var(--accent); border-radius: 10px; box-shadow: 0 0 10px rgba(94, 106, 210, 0.4); }
+
+        /* Etiquetas */
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tag {
+            font-size: 10px; color: #B4BCD0;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2px 8px; border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div>
+                    <div class="username">Usuario Pro</div>
+                    <div class="role">Espacio de trabajo</div>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-label">Planificación</div>
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Rutina Semanal
+                    </li>
+                    <li class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Historial
+                    </li>
+                    <li class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z"></path></svg>
+                        Estadísticas
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-label">Ajustes</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Configuración
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-widget">
+                <div class="status-row">
+                    <span class="status-title">Plan Completado</span>
+                    <span class="status-val">41%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill"></div></div>
+            </div>
+            <button class="btn-ghost">Exportar datos</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="header">
+            <div class="breadcrumb">Workspace <span>/</span> Rutinas <span>/</span> Hipertrofia</div>
+            <h1 class="page-title">Gestor de Entrenamiento</h1>
+        </div>
+
+        <div class="controls">
+            <span class="view-title">Vista Semanal</span>
+            <div class="week-selector">
+                <div class="icon-btn">&lt;</div>
+                <span class="current-week">Semana 1</span>
+                <div class="icon-btn">&gt;</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-header"><h2 class="day">Lunes</h2></div>
+                <div class="meta">
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 27 min</div>
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg> 9 Series</div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-text"><span>Progreso</span><span style="color:var(--text-main)">89%</span></div>
+                    <div class="track"><div class="fill" style="width: 89%"></div></div>
+                </div>
+                <div class="tags">
+                    <span class="tag">Pectoral</span><span class="tag">Espalda</span><span class="tag">Trapecio</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-header"><h2 class="day">Miércoles</h2></div>
+                <div class="meta">
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 21 min</div>
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg> 7 Series</div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-text"><span>Progreso</span><span style="color:var(--text-main)">14%</span></div>
+                    <div class="track"><div class="fill" style="width: 14%"></div></div>
+                </div>
+                <div class="tags">
+                    <span class="tag">Pectoral</span><span class="tag">Espalda</span><span class="tag">Trapecio</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-header"><h2 class="day">Sábado</h2></div>
+                <div class="meta">
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 18 min</div>
+                    <div class="meta-item"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg> 6 Series</div>
+                </div>
+                <div class="progress-block">
+                    <div class="progress-text"><span>Progreso</span><span style="color:var(--text-main)">0%</span></div>
+                    <div class="track"><div class="fill" style="width: 0%"></div></div>
+                </div>
+                <div class="tags">
+                    <span class="tag">Pierna</span><span class="tag">Glúteo</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
